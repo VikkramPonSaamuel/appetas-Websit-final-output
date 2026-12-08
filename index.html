@@ -3,40 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AEPTTAS — Advanced Protection System</title>
-  <meta name="description" content="AEPTTAS — Futuristic cybersecurity platform with state-of-the-art threat intelligence and protection." />
+  <title>AEPTTAS Technologies — Intelligent Cybersecurity &amp; Software Engineering</title>
+  <meta name="description" content="AEPTTAS Technologies develops innovative software, intelligent security solutions, mobile applications, and Aepttas Shield XDR—a unified mobile security platform." />
+  <meta property="og:title" content="AEPTTAS Technologies — Securing the Digital World Through Intelligent Technology" />
+  <meta property="og:description" content="Cybersecurity solutions, full-stack development, mobile applications, cloud technology, and Aepttas Shield XDR." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="aepttas-shield.png" />
+  <link rel="icon" type="image/png" href="aepttas-shield.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/enterprise.css" />
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gl-matrix@3.4.3/gl-matrix-min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.5/dist/lenis.min.js"></script>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
-      --surface:            #131125;
-      --surface-dim:        #0e0c20;
-      --surface-container:  #1f1d32;
-      --surface-high:       #2a273d;
-      --surface-highest:    #353248;
-      --on-surface:         #e4dffc;
-      --on-surface-variant: #d4c0d7;
-      --outline:            #9d8ba0;
-      --outline-variant:    #504254;
-      --primary:            #bc13fe;
-      --primary-dim:        #ebb2ff;
-      --secondary:          #5d00ff;
-      --tertiary:           #776db9;
-      --error:              #ffb4ab;
-      --bg:                 #0d0b1f;
+      --surface:            #ffffff;
+      --surface-dim:        #f8f9fd;
+      --surface-container:  #ffffff;
+      --surface-high:       #f1f3f9;
+      --surface-highest:    #e5e8f2;
+      --on-surface:         #0f0d1e;
+      --on-surface-variant: #524f65;
+      --outline:            #76738c;
+      --outline-variant:    #e2dfec;
+      --primary:            #8e0ed0;
+      --primary-dim:        #7b0bb6;
+      --secondary:          #4c00d4;
+      --tertiary:           #584e9c;
+      --error:              #d91428;
+      --bg:                 #ffffff;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Geist', sans-serif;
-      background: var(--bg);
+      background: #ffffff;
       color: var(--on-surface);
       overflow-x: hidden;
       min-height: 100vh;
@@ -50,15 +59,12 @@
       pointer-events: none;
     }
 
-    /* ─── LIGHT PILLAR BACKGROUND ─── */
+    /* ─── LIGHT PILLAR BACKGROUND (hidden in pure white theme) ─── */
     #light-pillar-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
+      display: none;
     }
 
-    /* ─── NAV ─── */
+    /* ─── NAV (Redline-Style Cybersecurity Navigation) ─── */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -66,60 +72,143 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 48px;
-      height: 64px;
-      background: rgba(10, 8, 28, 0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(188, 19, 254, 0.12);
+      padding: 0 44px;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      transition: background 0.3s, border-color 0.3s;
     }
 
     /* Logo */
     .nav-logo {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-family: 'Geist', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--primary);
+      gap: 12px;
       text-decoration: none;
-      letter-spacing: 0.01em;
       flex-shrink: 0;
     }
-    .nav-logo svg { flex-shrink: 0; }
+    .nav-brand-img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.08));
+      transition: filter 0.3s ease, transform 0.25s ease;
+      display: block;
+    }
+    .nav-brand-img:hover {
+      filter: drop-shadow(0 4px 16px rgba(142, 14, 208, 0.35));
+      transform: translateY(-1.5px);
+    }
 
-    /* Center links */
+    /* Center links with dropdowns */
     .nav-links {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       list-style: none;
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
+      align-items: center;
     }
-    .nav-links a {
+    .nav-item {
+      position: relative;
+    }
+    .nav-link {
       font-family: 'Geist', sans-serif;
       font-size: 14px;
       font-weight: 500;
-      color: var(--on-surface-variant);
+      color: #38344d;
       text-decoration: none;
-      padding: 6px 14px;
-      border-radius: 6px;
-      transition: color 0.25s, background 0.25s;
-      position: relative;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
     }
-    .nav-links a:hover { color: #fff; background: rgba(188,19,254,0.08); }
-    .nav-links a.active {
-      color: #fff;
+    .nav-link:hover, .nav-item:hover .nav-link {
+      color: var(--primary);
+      background: rgba(142, 14, 208, 0.06);
+    }
+    .nav-link.active {
+      color: var(--primary);
       font-weight: 600;
     }
-    .nav-links a.active::after {
+    .nav-caret {
+      transition: transform 0.25s ease;
+      opacity: 0.6;
+    }
+    .nav-item:hover .nav-caret {
+      transform: rotate(180deg);
+      opacity: 1;
+      stroke: var(--primary);
+    }
+
+    /* Dropdown Menus */
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      min-width: 280px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12), 0 0 20px rgba(142, 14, 208, 0.06);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+      z-index: 120;
+    }
+    .nav-dropdown::before {
       content: '';
       position: absolute;
-      bottom: -2px; left: 14px; right: 14px;
-      height: 2px;
-      background: var(--primary);
-      border-radius: 2px;
+      top: -12px;
+      left: 0;
+      right: 0;
+      height: 12px;
+    }
+    .nav-item:hover .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-dropdown-item {
+      display: flex;
+      flex-direction: column;
+      padding: 9px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-dropdown-item:hover {
+      background: rgba(142, 14, 208, 0.06);
+      transform: translateX(3px);
+    }
+    .nav-dd-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f0d1e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-dropdown-item:hover .nav-dd-title {
+      color: var(--primary);
+    }
+    .nav-dd-desc {
+      font-size: 11.5px;
+      color: #635f76;
+      margin-top: 2px;
+      font-weight: 400;
+      line-height: 1.4;
     }
 
     /* Right controls */
@@ -131,40 +220,46 @@
     }
     .nav-login {
       font-family: 'Geist', sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
-      color: var(--on-surface-variant);
-      background: none;
-      border: none;
+      color: #38344d;
+      background: #f4f3f9;
+      border: 1px solid rgba(0, 0, 0, 0.12);
       cursor: pointer;
-      padding: 6px 14px;
-      border-radius: 6px;
-      transition: color 0.25s, background 0.25s;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
     }
-    .nav-login:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .nav-login:hover {
+      color: var(--primary);
+      background: rgba(142, 14, 208, 0.06);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
 
     .nav-btn {
       font-family: 'Geist', sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      padding: 9px 20px;
-      background: var(--primary);
+      padding: 9px 22px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
       color: #fff;
       border: none;
-      border-radius: 6px;
+      border-radius: 9999px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 7px;
-      transition: box-shadow 0.3s, transform 0.2s, background 0.2s;
+      gap: 8px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 18px rgba(142, 14, 208, 0.35);
+      transition: all 0.25s ease;
     }
     .nav-btn:hover {
-      background: #cc30ff;
-      box-shadow: 0 0 24px rgba(188, 19, 254, 0.65);
-      transform: translateY(-1px);
+      box-shadow: 0 6px 26px rgba(142, 14, 208, 0.5);
+      transform: translateY(-1.5px);
     }
     .nav-btn svg { transition: transform 0.2s; }
-    .nav-btn:hover svg { transform: translateX(2px); }
+    .nav-btn:hover svg { transform: translateX(3px); }
 
     /* ─── HERO ─── */
     #hero {
@@ -178,6 +273,7 @@
       padding: 100px 80px 60px;
       max-width: 1280px;
       margin: 0 auto;
+      background: transparent;
     }
 
     .hero-left {
@@ -192,8 +288,8 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--primary);
-      background: rgba(188, 19, 254, 0.08);
-      border: 1px solid rgba(188, 19, 254, 0.28);
+      background: rgba(142, 14, 208, 0.06);
+      border: 1px solid rgba(142, 14, 208, 0.25);
       border-radius: 9999px;
       padding: 5px 14px;
       margin-bottom: 28px;
@@ -217,7 +313,7 @@
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.025em;
-      color: #fff;
+      color: #0f0d1e;
       margin-bottom: 20px;
       animation: fadeSlideDown 0.9s 0.12s ease forwards;
       opacity: 0;
@@ -231,20 +327,20 @@
       font-size: 15px;
       font-weight: 400;
       line-height: 1.7;
-      color: var(--on-surface-variant);
+      color: #524f65;
       max-width: 440px;
       margin-bottom: 36px;
       animation: fadeSlideDown 1s 0.24s ease forwards;
       opacity: 0;
     }
-    .hero-sub .hl { color: #a78bfa; font-weight: 500; }
+    .hero-sub .hl { color: var(--primary); font-weight: 600; }
 
     .hero-download-label {
       font-family: 'Space Mono', monospace;
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--outline);
+      color: #6e6a82;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -270,18 +366,17 @@
       background: var(--primary);
       color: #fff;
       border: none;
-      border-radius: 5px;
+      border-radius: 6px;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: box-shadow 0.3s, transform 0.2s, background 0.2s;
-      position: relative;
-      overflow: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 18px rgba(142, 14, 208, 0.35);
     }
     .btn-primary:hover {
-      background: #cc30ff;
-      box-shadow: 0 0 28px rgba(188,19,254,0.55);
+      background: #7a0bb6;
+      box-shadow: 0 6px 26px rgba(142, 14, 208, 0.5);
       transform: translateY(-2px);
     }
 
@@ -291,116 +386,218 @@
       font-weight: 500;
       letter-spacing: 0.03em;
       padding: 10px 22px;
-      background: rgba(255,255,255,0.04);
-      color: var(--on-surface);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 5px;
+      background: #f4f3f9;
+      color: #38344d;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 6px;
       cursor: pointer;
-      transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+      transition: all 0.25s ease;
     }
     .btn-ghost:hover {
-      background: rgba(188,19,254,0.1);
-      border-color: rgba(188,19,254,0.5);
-      box-shadow: 0 0 14px rgba(188,19,254,0.2);
+      background: rgba(142, 14, 208, 0.06);
+      border-color: var(--primary);
+      color: var(--primary);
       transform: translateY(-2px);
     }
 
-    /* ─── HERO RIGHT (Shield + Cards) ─── */
+    /* ─── HERO RIGHT (3D Holographic Stage + Shield) ─── */
     .hero-right {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 420px;
+      min-height: 480px;
+      perspective: 1200px;
       animation: fadeIn 1s 0.3s ease forwards;
       opacity: 0;
     }
 
-    /* Big shield */
-    .shield-wrap {
+    .hero-3d-hologram {
+      position: relative;
+      width: 380px;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Rotating HUD Radar Rings */
+    .hero-hud-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-hud-ring.outer {
+      width: 360px;
+      height: 360px;
+      border: 1px dashed rgba(142, 14, 208, 0.35);
+      box-shadow: 0 0 30px rgba(142, 14, 208, 0.1);
+      animation: hudRotateCW 28s linear infinite;
+    }
+    .hero-hud-ring.outer::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--primary);
+    }
+    .hero-hud-ring.mid {
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(0, 180, 120, 0.35);
+      border-top-color: rgba(0, 180, 120, 0.8);
+      border-bottom-color: rgba(142, 14, 208, 0.8);
+      animation: hudRotateCCW 18s linear infinite;
+    }
+    .hero-hud-ring.inner {
+      width: 210px;
+      height: 210px;
+      border: 1px dashed rgba(142, 14, 208, 0.25);
+      animation: hudRotateCW 12s linear infinite;
+    }
+
+    .hero-hud-crosshairs {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .hero-hud-crosshairs::before,
+    .hero-hud-crosshairs::after {
+      content: '';
+      position: absolute;
+      background: rgba(142, 14, 208, 0.2);
+    }
+    .hero-hud-crosshairs::before {
+      top: 50%; left: 0; right: 0; height: 1px;
+    }
+    .hero-hud-crosshairs::after {
+      left: 50%; top: 0; bottom: 0; width: 1px;
+    }
+
+    /* Core Hero Shield Container */
+    .hero-shield-core {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 200px;
-      height: 200px;
+      transform-style: preserve-3d;
+      transform: translateZ(40px);
     }
+
     .shield-glow {
       position: absolute;
-      inset: -40px;
+      inset: -35px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(188,19,254,0.55) 0%, rgba(93,0,255,0.2) 45%, transparent 70%);
+      background: radial-gradient(circle, rgba(142, 14, 208, 0.2) 0%, rgba(76, 0, 212, 0.1) 45%, transparent 70%);
       animation: coreGlow 2.5s ease-in-out infinite alternate;
     }
     .shield-img {
       position: relative;
       z-index: 2;
-      width: 140px;
-      height: 160px;
+      width: 165px;
+      height: 185px;
       object-fit: contain;
       opacity: 1;
-      filter:
-        hue-rotate(100deg)
-        saturate(1.4)
-        drop-shadow(0 0 12px rgba(235,178,255,0.95))
-        drop-shadow(0 0 32px rgba(188,19,254,1.0))
-        drop-shadow(0 0 72px rgba(93,0,255,0.75));
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.15)) drop-shadow(0 0 20px rgba(142, 14, 208, 0.35));
       animation: shieldFloat 4s ease-in-out infinite;
+      transform-style: preserve-3d;
     }
 
-    /* Floating stat cards */
+    /* Floating stat cards with 3D Parallax Depth */
     .hero-card {
       position: absolute;
-      background: rgba(22, 19, 43, 0.9);
-      border: 1px solid rgba(188,19,254,0.2);
-      border-radius: 10px;
-      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 12px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       gap: 12px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(188,19,254,0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
       animation: cardFloat 5s ease-in-out infinite;
       white-space: nowrap;
+      transform-style: preserve-3d;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      z-index: 10;
     }
-    .hero-card:nth-child(2) { animation-delay: -2.5s; }
+    .hero-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 20px 45px rgba(142, 14, 208, 0.16);
+    }
     .hero-card.card-top-left {
-      top: 10%;
-      left: -10%;
+      top: 6%;
+      left: -8%;
+      transform: translateZ(55px);
     }
     .hero-card.card-bottom-right {
-      bottom: 10%;
-      right: -10%;
+      bottom: 6%;
+      right: -8%;
+      transform: translateZ(55px);
+      animation-delay: -2.5s;
+    }
+    .hero-card.card-badge-right {
+      top: 48%;
+      right: -18%;
+      transform: translateY(-50%) translateZ(45px);
+      animation-delay: -1.2s;
     }
     .hero-card-icon {
-      width: 34px; height: 34px;
-      border-radius: 8px;
+      width: 36px; height: 36px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .hero-card-icon.orange { background: rgba(255,160,50,0.15); }
-    .hero-card-icon.purple { background: rgba(188,19,254,0.15); }
+    .hero-card-icon.orange { background: rgba(255, 140, 20, 0.14); border: 1px solid rgba(255, 140, 20, 0.35); }
+    .hero-card-icon.purple { background: rgba(142, 14, 208, 0.12); border: 1px solid rgba(142, 14, 208, 0.3); }
+    .hero-card-icon.green  { background: rgba(5, 168, 107, 0.12); border: 1px solid rgba(5, 168, 107, 0.3); }
     .hero-card-label {
       font-family: 'Space Mono', monospace;
       font-size: 10px;
-      letter-spacing: 0.08em;
-      color: var(--outline);
+      letter-spacing: 0.1em;
+      color: #6e6a82;
       text-transform: uppercase;
     }
     .hero-card-value {
       font-family: 'Geist', sans-serif;
       font-size: 18px;
       font-weight: 700;
-      color: #fff;
+      color: #0f0d1e;
       line-height: 1.2;
       margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ping-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #048a57;
+      box-shadow: 0 0 8px #048a57;
+      animation: badgePulse 1.8s ease-in-out infinite;
     }
 
+    @keyframes hudRotateCW {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes hudRotateCCW {
+      from { transform: rotate(360deg); }
+      to   { transform: rotate(0deg); }
+    }
     @keyframes shieldFloat {
-      0%, 100% { transform: translateY(0px); }
-      50%       { transform: translateY(-14px); }
+      0%, 100% { transform: translateY(0px) rotateY(0deg); }
+      50%       { transform: translateY(-12px) rotateY(4deg); }
     }
     @keyframes cardFloat {
       0%, 100% { transform: translateY(0px); }
@@ -408,7 +605,7 @@
     }
     @keyframes badgePulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.5; transform: scale(0.85); }
+      50%       { opacity: 0.45; transform: scale(0.8); }
     }
 
     /* ─── STATS STRIP ─── */
@@ -419,10 +616,12 @@
       justify-content: center;
       gap: 80px;
       padding: 48px 32px;
-      border-top: 1px solid rgba(188, 19, 254, 0.1);
-      border-bottom: 1px solid rgba(188, 19, 254, 0.1);
-      background: rgba(31, 29, 50, 0.4);
-      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(246, 247, 252, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
       animation: fadeIn 1.2s 0.8s ease forwards;
       opacity: 0;
     }
@@ -430,24 +629,805 @@
     .stat-item { text-align: center; }
 
     .stat-value {
-      font-size: 40px;
-      font-weight: 700;
+      font-size: 42px;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(135deg, var(--primary-dim), var(--primary));
+      background: linear-gradient(135deg, #0f0d1e 30%, var(--primary) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       text-shadow: none;
-      filter: drop-shadow(0 0 12px rgba(188,19,254,0.4));
+      filter: none;
     }
 
     .stat-label {
       font-family: 'Space Mono', monospace;
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      color: var(--outline);
-      margin-top: 4px;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      color: #6e6a82;
+      margin-top: 6px;
       text-transform: uppercase;
+    }
+
+    /* ─── REDLINE-STYLE CYBERSECURITY NETWORK ANIMATION & METHODOLOGY SECTION ─── */
+    #attack-surface-section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 44px 80px;
+      max-width: 1300px;
+      margin: 0 auto;
+      background: transparent;
+    }
+
+    .as-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 36px;
+    }
+
+    .as-header .section-title {
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+      color: #0f0d1e;
+      margin-bottom: 16px;
+    }
+
+    .as-header-sub {
+      font-size: 16px;
+      line-height: 1.68;
+      color: #524f65;
+      margin: 0 auto;
+    }
+
+    /* Live Controls Header Bar */
+    .as-control-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 0 4px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .as-status-tracker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6e6a82;
+    }
+    .as-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      transition: all 0.35s ease;
+    }
+    .as-status-badge.scanning {
+      background: rgba(217, 20, 40, 0.08);
+      border: 1px solid rgba(217, 20, 40, 0.35);
+      color: #d91428;
+      box-shadow: 0 0 12px rgba(217, 20, 40, 0.15);
+    }
+    .as-status-badge.secured {
+      background: rgba(5, 168, 107, 0.08);
+      border: 1px solid rgba(5, 168, 107, 0.35);
+      color: #048a57;
+      box-shadow: 0 0 12px rgba(5, 168, 107, 0.15);
+    }
+    .as-actions-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .as-mode-tab {
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #433f57;
+      background: #f4f3f9;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 9999px;
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .as-mode-tab:hover, .as-mode-tab.active {
+      color: #fff;
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .as-replay-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #fff;
+      background: #d91428;
+      border: 1px solid #d91428;
+      border-radius: 9999px;
+      padding: 7px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 10px rgba(217, 20, 40, 0.25);
+    }
+    .as-replay-btn:hover {
+      background: #b50f20;
+      border-color: #b50f20;
+      box-shadow: 0 4px 18px rgba(217, 20, 40, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* Container matching Section 1 specifications */
+    .as-container {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06), 0 0 30px rgba(142, 14, 208, 0.04);
+      position: relative;
+    }
+
+    /* Left Column: 3D Radar Stage */
+    .as-radar-panel {
+      padding: 40px 36px 32px;
+      border-right: 1px solid rgba(0, 0, 0, 0.08);
+      position: relative;
+      background-color: #ffffff;
+      background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 620px;
+    }
+
+    /* Top Stats row */
+    .as-top-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+      margin-bottom: 15px;
+      z-index: 5;
+    }
+    .as-stat-box.left { text-align: left; }
+    .as-stat-box.right { text-align: right; }
+    .as-stat-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: #6e6a82;
+      text-transform: uppercase;
+    }
+    .as-stat-num {
+      font-family: 'Geist', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-top: 4px;
+      transition: color 0.4s ease, text-shadow 0.4s ease;
+    }
+    .as-stat-num.exploitable.danger {
+      color: #d91428;
+      text-shadow: 0 0 16px rgba(217, 20, 40, 0.25);
+    }
+    .as-stat-num.exploitable.secured {
+      color: #048a57;
+      text-shadow: 0 0 16px rgba(5, 168, 107, 0.25);
+    }
+    .as-stat-num.hardened {
+      color: #6e6a82;
+      transition: color 0.4s ease, text-shadow 0.4s ease;
+    }
+    .as-stat-num.hardened.secured {
+      color: #048a57;
+      text-shadow: 0 0 16px rgba(5, 168, 107, 0.25);
+    }
+
+    /* 3D Wheel Stage */
+    .as-wheel-stage {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+      margin: 10px 0;
+    }
+
+    .as-wheel-3d {
+      position: relative;
+      width: 370px;
+      height: 370px;
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Two subtle concentric circular guide rings */
+    .as-radar-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .as-radar-ring.ring-outer {
+      width: 290px;
+      height: 290px;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.03);
+    }
+    .as-radar-ring.ring-inner {
+      width: 195px;
+      height: 195px;
+      border: 1px dashed rgba(0, 0, 0, 0.07);
+    }
+
+    /* Full Network Green Pulse Wave */
+    .as-network-pulse {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 300px;
+      height: 300px;
+      margin-top: -150px;
+      margin-left: -150px;
+      border-radius: 50%;
+      border: 2px solid #048a57;
+      box-shadow: 0 0 35px rgba(5, 168, 107, 0.5);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.85);
+      z-index: 10;
+    }
+    .as-network-pulse.fire {
+      animation: networkPulseExpand 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes networkPulseExpand {
+      0%   { opacity: 0.9; transform: scale(0.85); }
+      100% { opacity: 0;   transform: scale(1.35); }
+    }
+
+    /* Radar Sweep Beam */
+    .as-radar-sweep {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 290px;
+      height: 290px;
+      margin-top: -145px;
+      margin-left: -145px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 310deg, rgba(217, 20, 40, 0.15) 360deg);
+      animation: radarBeam 5s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+      transition: background 0.6s ease;
+    }
+    .as-radar-sweep.secured {
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 310deg, rgba(5, 168, 107, 0.18) 360deg);
+    }
+    @keyframes radarBeam {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* SVG Radial Spoke Lines */
+    .as-spokes-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Central Node (YOUR BIZ) */
+    .as-center-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateZ(20px);
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.2px solid #d91428;
+      box-shadow: 0 0 24px rgba(217, 20, 40, 0.25), inset 0 0 12px rgba(217, 20, 40, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      cursor: pointer;
+      transition: border-color 0.6s ease, box-shadow 0.6s ease;
+    }
+    .as-center-node.secured {
+      border-color: #048a57;
+      box-shadow: 0 0 24px rgba(5, 168, 107, 0.25), inset 0 0 12px rgba(5, 168, 107, 0.08);
+    }
+    .as-core-pulse {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 20, 40, 0.2) 0%, transparent 70%);
+      animation: coreGlow 2.5s ease-in-out infinite alternate;
+      pointer-events: none;
+      transition: background 0.6s ease;
+    }
+    .as-center-node.secured .as-core-pulse {
+      background: radial-gradient(circle, rgba(5, 168, 107, 0.2) 0%, transparent 70%);
+    }
+    .as-core-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .as-core-shield-img {
+      width: 28px;
+      height: 32px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.15));
+      transition: filter 0.6s ease;
+    }
+    .as-center-node.secured .as-core-shield-img {
+      filter: drop-shadow(0 2px 6px rgba(5, 168, 107, 0.3));
+    }
+    .as-core-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #0f0d1e;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: none;
+    }
+    .as-center-node.secured .as-core-label {
+      color: #048a57;
+    }
+
+    /* 12 Outer Service Nodes */
+    .as-nodes-wrapper {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+    }
+    .as-node-item {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.8px solid #d91428;
+      box-shadow: 0 2px 10px rgba(217, 20, 40, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #d91428;
+      cursor: pointer;
+      transform: translate(-50%, -50%) translateZ(25px);
+      transition: transform 0.25s, box-shadow 0.3s, border-color 0.3s, background 0.3s, color 0.3s;
+    }
+    .as-node-item.secured {
+      border-color: #048a57;
+      box-shadow: 0 2px 10px rgba(5, 168, 107, 0.2);
+      color: #048a57;
+    }
+    .as-node-item.scanning {
+      border-color: #0f0d1e;
+      background: #f3f0ff;
+      box-shadow: 0 0 20px rgba(142, 14, 208, 0.35);
+      transform: translate(-50%, -50%) translateZ(40px) scale(1.22);
+      color: #0f0d1e;
+    }
+
+    /* Node Status Badges (! warning vs ✓ checkmark) */
+    .as-node-check {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #d91428;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      box-shadow: 0 0 6px rgba(217, 20, 40, 0.6);
+      border: 1.5px solid #ffffff;
+      transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+    .as-node-item.secured .as-node-check {
+      background: #048a57;
+      color: #fff;
+      box-shadow: 0 0 6px rgba(5, 168, 107, 0.6);
+    }
+
+    /* Interactive Tooltip */
+    .as-node-tooltip {
+      position: absolute;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      border-radius: 10px;
+      padding: 10px 14px;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      transform: translate(-50%, -120%);
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .as-node-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, -135%);
+    }
+    .as-tt-title {
+      font-family: 'Geist', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f0d1e;
+    }
+    .as-tt-desc {
+      font-size: 11.5px;
+      color: #524f65;
+      margin: 2px 0 4px;
+    }
+    .as-tt-status {
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* Bottom Banner Pill */
+    .as-bottom-banner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 15px;
+      z-index: 5;
+    }
+    .as-bottom-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 24px;
+      border: 1.6px solid #d91428;
+      border-radius: 9999px;
+      background: rgba(217, 20, 40, 0.06);
+      color: #d91428;
+      font-family: 'Space Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      box-shadow: 0 0 14px rgba(217, 20, 40, 0.15);
+      text-transform: uppercase;
+      transition: all 0.5s ease;
+    }
+    .as-bottom-pill.secured {
+      border-color: #048a57;
+      color: #048a57;
+      background: rgba(5, 168, 107, 0.06);
+      box-shadow: 0 0 14px rgba(5, 168, 107, 0.15);
+    }
+    .as-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d91428;
+      box-shadow: 0 0 8px #d91428;
+      animation: badgePulse 1.5s ease-in-out infinite;
+      transition: background 0.5s ease, box-shadow 0.5s ease;
+    }
+    .as-bottom-pill.secured .as-pill-dot {
+      background: #048a57;
+      box-shadow: 0 0 8px #048a57;
+    }
+    .as-bottom-caption {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: #6e6a82;
+      letter-spacing: 0.06em;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* Right Column: Dynamic View Container */
+    .as-dynamic-right {
+      position: relative;
+      background: #fafbfe;
+      overflow: hidden;
+      display: flex;
+    }
+
+    /* View A: 4 Feature Cards */
+    .as-cards-panel {
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .as-cards-panel.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-20px);
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+    }
+
+    .as-feature-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .as-feature-card:hover {
+      background: #ffffff;
+      border-color: rgba(142, 14, 208, 0.35);
+      box-shadow: 0 8px 24px rgba(142, 14, 208, 0.08);
+      transform: translateY(-2px);
+    }
+    .as-feature-card.active {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px rgba(142, 14, 208, 0.12);
+    }
+    .as-fc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f4f3f9;
+      flex-shrink: 0;
+    }
+    .as-fc-content { flex: 1; }
+    .as-fc-title {
+      font-family: 'Geist', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f0d1e;
+      margin-bottom: 4px;
+    }
+    .as-fc-desc {
+      font-size: 13px;
+      color: #524f65;
+      line-height: 1.5;
+    }
+
+    /* View B: 6-Stage Methodology Panel */
+    .as-methodology-panel {
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .as-methodology-panel.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+      position: relative;
+    }
+    .methodology-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #d91428;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .methodology-title {
+      font-family: 'Geist', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f0d1e;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 8px 0 20px;
+    }
+    .methodology-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .methodology-step {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      padding: 13px 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: background 0.25s, border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+    }
+    .methodology-step:hover {
+      background: #ffffff;
+      border-color: #d91428;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      transform: translateY(-2px);
+    }
+    .step-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #d91428;
+      margin-bottom: 3px;
+    }
+    .step-title {
+      font-family: 'Geist', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f0d1e;
+      margin-bottom: 4px;
+    }
+    .step-desc {
+      font-size: 11.5px;
+      color: #524f65;
+      line-height: 1.45;
+    }
+    .methodology-btn {
+      margin-top: 18px;
+      align-self: flex-start;
+      font-family: 'Geist', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #d91428;
+      background: #ffffff;
+      border: 1.5px solid #d91428;
+      border-radius: 9999px;
+      padding: 10px 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      text-decoration: none;
+    }
+    .methodology-btn:hover {
+      background: #d91428;
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(217, 20, 40, 0.25);
+      transform: translateY(-1.5px);
+    }
+    .methodology-btn svg {
+      transition: transform 0.2s ease;
+    }
+    .methodology-btn:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* ─── EXPANDED DETAILED METHODOLOGY SECTION ─── */
+    #methodology-section {
+      position: relative;
+      z-index: 1;
+      padding: 90px 44px;
+      max-width: 1280px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      background: transparent;
+    }
+    .ms-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 52px;
+    }
+    .ms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .ms-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .ms-card:hover {
+      transform: translateY(-6px);
+      border-color: #d91428;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+    }
+    .ms-card-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #d91428;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .ms-card-title {
+      font-family: 'Geist', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f0d1e;
+      margin-bottom: 10px;
+    }
+    .ms-card-desc {
+      font-size: 13.5px;
+      color: #524f65;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .ms-deliverable {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: #048a57;
+      background: rgba(5, 168, 107, 0.08);
+      border: 1px solid rgba(5, 168, 107, 0.25);
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: inline-block;
+    }
+
+    @media (max-width: 990px) {
+      .as-container {
+        grid-template-columns: 1fr;
+      }
+      .as-radar-panel {
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        padding: 32px 20px;
+      }
+      .as-cards-panel, .as-methodology-panel {
+        padding: 30px 20px;
+      }
+      .methodology-grid {
+        grid-template-columns: 1fr;
+      }
+      .ms-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* ─── FEATURES (CardSwap) ─── */
@@ -470,9 +1450,8 @@
       font-size: 12px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: #ebb2ff;
+      color: var(--primary);
       margin-bottom: 16px;
-      text-shadow: 0 0 10px rgba(235, 178, 255, 0.45);
     }
 
     .section-title {
@@ -480,13 +1459,14 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.18;
+      color: #0f0d1e;
       margin-bottom: 20px;
     }
 
     .features-desc {
       font-size: 15px;
       line-height: 1.7;
-      color: var(--on-surface-variant);
+      color: #524f65;
       max-width: 380px;
       margin-bottom: 36px;
     }
@@ -498,7 +1478,7 @@
       font-family: 'Space Mono', monospace;
       font-size: 12px;
       letter-spacing: 0.1em;
-      color: var(--outline);
+      color: #6e6a82;
     }
     .features-counter-dots {
       display: flex;
@@ -507,7 +1487,7 @@
     .fc-dot {
       width: 6px; height: 6px;
       border-radius: 50%;
-      background: var(--outline-variant);
+      background: #d4d0e2;
       transition: background 0.3s, transform 0.3s;
     }
     .fc-dot.active {
@@ -521,7 +1501,6 @@
       height: 500px;
     }
 
-    /* Match the original CardSwap CSS */
     .card-swap-container {
       position: absolute;
       bottom: 0;
@@ -539,8 +1518,8 @@
       width: 400px;
       height: 260px;
       border-radius: 16px;
-      border: 1px solid rgba(70, 55, 130, 0.55);
-      background: #1c1a33;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      background: #ffffff;
       padding: 28px;
       transform-style: preserve-3d;
       will-change: transform;
@@ -548,13 +1527,14 @@
       -webkit-backface-visibility: hidden;
       box-sizing: border-box;
       cursor: pointer;
-      transition: border-color 0.3s;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+      transition: border-color 0.3s, box-shadow 0.3s;
     }
     .cs-card:hover {
-      border-color: rgba(188,19,254,0.5);
+      border-color: var(--primary);
+      box-shadow: 0 20px 50px rgba(142, 14, 208, 0.12);
     }
 
-    /* card inner content */
     .cs-icon {
       width: 40px; height: 40px;
       border-radius: 10px;
@@ -564,25 +1544,25 @@
       margin-bottom: 18px;
       flex-shrink: 0;
     }
-    .cs-fi-blue   { background: rgba(59,130,246,0.18); }
-    .cs-fi-purple { background: rgba(139,92,246,0.22); }
-    .cs-fi-yellow { background: rgba(234,179,8,0.18); }
-    .cs-fi-teal   { background: rgba(20,184,166,0.18); }
-    .cs-fi-orange { background: rgba(249,115,22,0.18); }
-    .cs-fi-pink   { background: rgba(236,72,153,0.18); }
+    .cs-fi-blue   { background: rgba(59,130,246,0.14); }
+    .cs-fi-purple { background: rgba(142,14,208,0.14); }
+    .cs-fi-yellow { background: rgba(234,179,8,0.14); }
+    .cs-fi-teal   { background: rgba(20,184,166,0.14); }
+    .cs-fi-orange { background: rgba(249,115,22,0.14); }
+    .cs-fi-pink   { background: rgba(236,72,153,0.14); }
 
     .cs-title {
       font-family: 'Geist', sans-serif;
       font-size: 17px;
       font-weight: 700;
-      color: #fff;
+      color: #0f0d1e;
       letter-spacing: -0.01em;
       margin-bottom: 10px;
     }
     .cs-desc {
       font-size: 14px;
       line-height: 1.68;
-      color: var(--on-surface-variant);
+      color: #524f65;
     }
 
     @media (max-width: 900px) {
@@ -612,7 +1592,7 @@
     .pulse-ring {
       position: absolute;
       border-radius: 50%;
-      border: 1px solid rgba(188, 19, 254, 0.4);
+      border: 1px solid rgba(142, 14, 208, 0.25);
       animation: pulseRing 3s ease-out infinite;
     }
 
@@ -627,7 +1607,7 @@
       height: 72px;
       border-radius: 50%;
       background: radial-gradient(circle, var(--primary) 0%, var(--secondary) 100%);
-      box-shadow: 0 0 32px rgba(188, 19, 254, 0.8), 0 0 64px rgba(188, 19, 254, 0.4);
+      box-shadow: 0 4px 24px rgba(142, 14, 208, 0.4);
       animation: coreGlow 2s ease-in-out infinite alternate;
       display: flex;
       align-items: center;
@@ -645,20 +1625,20 @@
     }
 
     .terminal {
-      background: #0a0916;
-      border: 1px solid #2e236c;
-      border-radius: 8px;
+      background: #110e24;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 0 60px rgba(188, 19, 254, 0.1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
     }
 
     .terminal-header {
-      background: #16132b;
+      background: #1a1633;
       padding: 14px 20px;
       display: flex;
       align-items: center;
       gap: 8px;
-      border-bottom: 1px solid #2e236c;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .terminal-dot {
@@ -673,7 +1653,7 @@
     .terminal-title {
       font-family: 'Space Mono', monospace;
       font-size: 12px;
-      color: var(--outline);
+      color: #b3adc6;
       letter-spacing: 0.08em;
       margin-left: 8px;
     }
@@ -683,15 +1663,15 @@
       font-family: 'Space Mono', monospace;
       font-size: 14px;
       line-height: 1.8;
-      color: #a9b1d6;
+      color: #cbd5e1;
       min-height: 220px;
     }
 
     .terminal-line { display: block; }
-    .prompt { color: var(--primary); }
-    .cmd { color: #c3e88d; }
-    .output { color: var(--on-surface-variant); padding-left: 20px; }
-    .highlight { color: var(--primary-dim); }
+    .prompt { color: #d884ff; }
+    .cmd { color: #a6e22e; }
+    .output { color: #94a3b8; padding-left: 20px; }
+    .highlight { color: #ebb2ff; }
     .cursor {
       display: inline-block;
       width: 8px; height: 16px;
@@ -707,14 +1687,15 @@
       z-index: 1;
       text-align: center;
       padding: 48px 32px;
-      border-top: 1px solid rgba(188, 19, 254, 0.1);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      background: #f8f9fd;
       font-family: 'Space Mono', monospace;
       font-size: 12px;
-      color: var(--on-surface-variant);
+      color: #6e6a82;
       letter-spacing: 0.08em;
     }
 
-    footer span { color: var(--primary); }
+    footer span { color: var(--primary); font-weight: 700; }
 
     /* ─── KEYFRAMES ─── */
     @keyframes fadeSlideDown {
@@ -733,29 +1714,13 @@
     }
 
     @keyframes coreGlow {
-      from { box-shadow: 0 0 24px rgba(188,19,254,0.6), 0 0 48px rgba(188,19,254,0.3); }
-      to   { box-shadow: 0 0 48px rgba(188,19,254,1),   0 0 96px rgba(93,0,255,0.6);  }
+      from { box-shadow: 0 0 20px rgba(142, 14, 208, 0.4); }
+      to   { box-shadow: 0 0 35px rgba(142, 14, 208, 0.7); }
     }
 
     @keyframes blink {
       0%, 100% { opacity: 1; }
       50%       { opacity: 0; }
-    }
-
-    @keyframes scanline {
-      0%   { transform: translateY(-100%); }
-      100% { transform: translateY(100vh); }
-    }
-
-    /* ─── SCANLINE OVERLAY ─── */
-    .scanline {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(transparent, rgba(188,19,254,0.08), transparent);
-      animation: scanline 6s linear infinite;
-      z-index: 0;
-      pointer-events: none;
     }
 
     /* ─── SCROLL REVEAL ─── */
@@ -771,158 +1736,13 @@
     }
 
     @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
+      nav { padding: 0 20px; }
       .nav-links { display: none; }
-      .features-grid { grid-template-columns: 1fr; }
-      .stats-strip { flex-direction: column; gap: 36px; }
-      #features { padding: 80px 24px; }
-      #hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
-      .hero-right { min-height: 320px; }
-    }
-
-    /* ─── SCROLL STACK ─── */
-    #scroll-stack-section {
-      padding: 120px 48px;
-      max-width: 1000px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .scroll-stack-scroller {
-      position: relative;
-      width: 100%;
-      height: 650px;
-      overflow-y: auto;
-      overflow-x: hidden;
-      overscroll-behavior: contain;
-      background: rgba(19, 17, 37, 0.4);
-      border: 1px solid rgba(188, 19, 254, 0.15);
-      border-radius: 24px;
-      padding: 40px 32px;
-      scrollbar-width: none;
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
-    }
-    .scroll-stack-scroller::-webkit-scrollbar {
-      display: none;
-    }
-    .scroll-stack-inner {
-      padding-top: 40px;
-      padding-bottom: 300px; /* space for clean release */
-    }
-    .scroll-stack-card {
-      position: relative;
-      background: radial-gradient(circle at center, rgba(188, 19, 254, 0.08) 0%, rgba(19, 17, 37, 0.95) 100%);
-      border: 1.5px solid rgba(188, 19, 254, 0.2);
-      border-radius: 24px;
-      padding: 48px;
-      margin-bottom: 80px;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 480px;
-      overflow: visible;
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
-    }
-    .ssc-left {
-      flex: 1;
-      text-align: left;
-      padding-right: 20px;
-    }
-    .ssc-left h3 {
-      font-size: clamp(28px, 3.5vw, 42px);
-      font-weight: 700;
-      color: #fff;
-      font-family: 'Geist', sans-serif;
-      text-shadow: 0 0 15px rgba(188, 19, 254, 0.8), 0 0 30px rgba(188, 19, 254, 0.4);
-      line-height: 1.15;
-    }
-    .ssc-center {
-      position: relative;
-      flex: 1.2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .ssc-image-circle {
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      border: 3px solid rgba(188, 19, 254, 0.4);
-      box-shadow: 0 0 30px rgba(188, 19, 254, 0.25);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(12, 10, 26, 0.6);
-    }
-    .ssc-image-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.1);
-    }
-    .ssc-btn {
-      margin-top: -24px;
-      z-index: 2;
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      background: #bc13fe;
-      border-radius: 50%;
-      box-shadow: 0 0 20px rgba(188, 19, 254, 0.6);
-      transition: background 0.3s, transform 0.3s;
-      cursor: pointer;
-    }
-    .ssc-btn:hover {
-      background: #df43ff;
-      transform: scale(1.1);
-    }
-    .ssc-btn-icon {
-      color: #fff;
-      font-size: 20px;
-      transform: rotate(45deg);
-      display: inline-block;
-    }
-    .ssc-right {
-      flex: 1;
-      text-align: right;
-      padding-left: 20px;
-    }
-    .ssc-right p {
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--on-surface-variant);
-      font-family: 'Geist', sans-serif;
-    }
-    .scroll-stack-end {
-      width: 100%;
-      height: 1px;
-    }
-
-    @media (max-width: 800px) {
-      .scroll-stack-card {
-        flex-direction: column;
-        height: auto;
-        padding: 32px 24px;
-        gap: 32px;
-        text-align: center;
-      }
-      .ssc-left {
-        text-align: center;
-        padding-right: 0;
-      }
-      .ssc-right {
-        text-align: center;
-        padding-left: 0;
-      }
-      .ssc-image-circle {
-        width: 220px;
-        height: 220px;
-      }
+      #hero { grid-template-columns: 1fr; padding: 100px 24px 60px; text-align: center; }
+      .hero-left { align-items: center; }
+      .hero-actions { justify-content: center; }
+      .stats-strip { gap: 32px; flex-wrap: wrap; }
+      #grid-section, #terminal-section { padding: 60px 20px; }
     }
 
     /* ─── PRICING SECTION ─── */
@@ -942,133 +1762,135 @@
       align-items: stretch;
     }
     .pricing-card {
-      background: rgba(20, 18, 38, 0.55);
-      backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(188, 19, 254, 0.18);
+      background: #ffffff;
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
       border-radius: 24px;
       padding: 48px 36px;
       text-align: left;
       display: flex;
       flex-direction: column;
       position: relative;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.04);
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s;
     }
     .pricing-card:hover {
       transform: translateY(-8px);
-      border-color: rgba(188, 19, 254, 0.6);
-      box-shadow: 0 15px 40px rgba(188, 19, 254, 0.25);
+      border-color: var(--primary);
+      box-shadow: 0 18px 45px rgba(142, 14, 208, 0.12);
     }
     .pricing-card.popular {
-      border: 2.5px solid #bc13fe;
-      box-shadow: 0 0 30px rgba(188, 19, 254, 0.15);
-      background: rgba(28, 22, 54, 0.65);
+      border: 2.5px solid var(--primary);
+      box-shadow: 0 16px 48px rgba(142, 14, 208, 0.14);
+      background: #faf8ff;
     }
     .pricing-card.popular:hover {
-      box-shadow: 0 15px 45px rgba(188, 19, 254, 0.35);
+      box-shadow: 0 22px 60px rgba(142, 14, 208, 0.22);
     }
     .popular-badge {
       position: absolute;
-      top: -16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #bc13fe;
+      top: -14px;
+      right: 36px;
+      background: var(--primary);
       color: #fff;
+      font-family: 'Space Mono', monospace;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.1em;
-      padding: 6px 16px;
-      border-radius: 20px;
       text-transform: uppercase;
-      box-shadow: 0 0 15px rgba(188, 19, 254, 0.6);
+      padding: 6px 16px;
+      border-radius: 99px;
+      box-shadow: 0 4px 14px rgba(142, 14, 208, 0.4);
     }
     .plan-name {
       font-family: 'Space Mono', monospace;
       font-size: 14px;
-      color: #ebb2ff;
+      font-weight: 700;
       letter-spacing: 0.1em;
+      color: var(--primary);
       text-transform: uppercase;
       margin-bottom: 12px;
     }
-    .plan-price {
-      font-size: 40px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 8px;
+    .plan-price-wrap {
       display: flex;
       align-items: baseline;
-      gap: 4px;
+      gap: 6px;
+      margin-bottom: 16px;
     }
-    .plan-price span {
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--on-surface-variant);
+    .plan-price {
+      font-family: 'Geist', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: #0f0d1e;
+      line-height: 1;
+    }
+    .plan-period {
+      font-size: 14px;
+      color: #6e6a82;
     }
     .plan-desc {
       font-size: 14px;
-      color: var(--on-surface-variant);
+      color: #524f65;
       line-height: 1.5;
       margin-bottom: 32px;
       min-height: 42px;
     }
     .plan-features {
       list-style: none;
-      padding: 0;
-      margin: 0 0 40px 0;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      flex: 1;
+      margin-bottom: 40px;
+      flex-grow: 1;
     }
     .plan-features li {
-      font-size: 14px;
-      color: var(--on-surface);
       display: flex;
       align-items: center;
       gap: 12px;
+      font-size: 14px;
+      color: #38344d;
     }
-    .plan-features svg {
+    .plan-features li svg {
       flex-shrink: 0;
+      color: #048a57;
     }
     .plan-btn {
       width: 100%;
-      padding: 16px;
+      padding: 14px;
       border-radius: 12px;
+      font-family: 'Geist', sans-serif;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s;
+      transition: all 0.25s ease;
       text-align: center;
-      font-family: 'Space Mono', monospace;
-      letter-spacing: 0.05em;
+      text-decoration: none;
+      display: block;
+    }
+    .plan-btn.solid {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 18px rgba(142, 14, 208, 0.35);
+    }
+    .plan-btn.solid:hover {
+      background: #7b0bb6;
+      box-shadow: 0 6px 24px rgba(142, 14, 208, 0.5);
     }
     .plan-btn.outline {
       background: transparent;
-      border: 1.5px solid rgba(188, 19, 254, 0.4);
-      color: #ebb2ff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
     }
     .plan-btn.outline:hover {
-      background: rgba(188, 19, 254, 0.1);
-      border-color: #bc13fe;
+      background: var(--primary);
       color: #fff;
-    }
-    .plan-btn.solid {
-      background: #bc13fe;
-      border: none;
-      color: #fff;
-      box-shadow: 0 0 20px rgba(188, 19, 254, 0.4);
-    }
-    .plan-btn.solid:hover {
-      background: #df43ff;
-      box-shadow: 0 0 25px rgba(223, 67, 255, 0.6);
-      transform: scale(1.02);
     }
 
-    @media (max-width: 950px) {
+    @media (max-width: 990px) {
       .pricing-grid {
         grid-template-columns: 1fr;
-        max-width: 500px;
-        margin: 48px auto 0;
-        gap: 40px;
+        max-width: 480px;
+        margin: 56px auto 0;
       }
     }
 
@@ -1081,18 +1903,18 @@
       width: 60px;
       height: 60px;
       border-radius: 50%;
-      background: #bc13fe;
+      background: var(--primary);
       border: none;
       cursor: pointer;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 25px rgba(188, 19, 254, 0.6);
+      box-shadow: 0 6px 25px rgba(142, 14, 208, 0.45);
       transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
     }
     .chatbot-trigger:hover {
-      background: #df43ff;
+      background: #7b0bb6;
       transform: scale(1.08);
-      box-shadow: 0 0 35px rgba(223, 67, 255, 0.8);
+      box-shadow: 0 8px 30px rgba(142, 14, 208, 0.6);
     }
     .chatbot-trigger svg {
       fill: #fff;
@@ -1105,10 +1927,9 @@
       width: 380px;
       height: 520px;
       border-radius: 20px;
-      background: rgba(20, 18, 38, 0.9);
-      backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(188, 19, 254, 0.25);
-      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -1123,9 +1944,9 @@
       pointer-events: auto;
     }
     .chatbot-header {
-      background: rgba(188, 19, 254, 0.15);
+      background: #f7f5fd;
       padding: 16px 20px;
-      border-bottom: 1px solid rgba(188, 19, 254, 0.2);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1138,28 +1959,28 @@
     .chatbot-header-dot {
       width: 8px;
       height: 8px;
-      background: #00ff66;
+      background: #048a57;
       border-radius: 50%;
-      box-shadow: 0 0 8px #00ff66;
+      box-shadow: 0 0 8px #048a57;
       animation: pulseGreen 1.5s infinite;
     }
     .chatbot-header-title {
       font-size: 15px;
       font-weight: 600;
-      color: #fff;
+      color: #0f0d1e;
       font-family: 'Geist', sans-serif;
     }
     .chatbot-close-btn {
       background: none;
       border: none;
-      color: var(--on-surface-variant);
+      color: #6e6a82;
       font-size: 20px;
       cursor: pointer;
       padding: 4px;
       line-height: 1;
     }
     .chatbot-close-btn:hover {
-      color: #fff;
+      color: #0f0d1e;
     }
     .chatbot-body {
       flex: 1;
@@ -1169,6 +1990,7 @@
       flex-direction: column;
       gap: 16px;
       scrollbar-width: none;
+      background: #ffffff;
     }
     .chatbot-body::-webkit-scrollbar {
       display: none;
@@ -1183,14 +2005,14 @@
     }
     .chat-message.bot {
       align-self: flex-start;
-      background: rgba(30, 28, 56, 0.7);
-      color: var(--on-surface);
+      background: #f4f3f9;
+      color: #0f0d1e;
       border-bottom-left-radius: 4px;
-      border: 1px solid rgba(188, 19, 254, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.06);
     }
     .chat-message.user {
       align-self: flex-end;
-      background: #bc13fe;
+      background: var(--primary);
       color: #fff;
       border-bottom-right-radius: 4px;
     }
@@ -1202,44 +2024,44 @@
       align-self: flex-start;
     }
     .suggested-tag {
-      background: rgba(188, 19, 254, 0.1);
-      border: 1px solid rgba(188, 19, 254, 0.3);
-      color: #ebb2ff;
+      background: rgba(142, 14, 208, 0.08);
+      border: 1px solid rgba(142, 14, 208, 0.25);
+      color: var(--primary);
       padding: 6px 12px;
       border-radius: 20px;
       font-size: 12px;
       cursor: pointer;
-      transition: background 0.3s, border-color 0.3s;
+      transition: all 0.2s;
       font-family: 'Geist', sans-serif;
     }
     .suggested-tag:hover {
-      background: rgba(188, 19, 254, 0.2);
-      border-color: #ebb2ff;
+      background: var(--primary);
+      color: #ffffff;
     }
     .chatbot-footer {
       padding: 16px 20px;
-      border-top: 1px solid rgba(188, 19, 254, 0.2);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
       display: flex;
       gap: 10px;
-      background: rgba(15, 13, 31, 0.5);
+      background: #faf9fd;
     }
     .chatbot-input {
       flex: 1;
-      background: rgba(30, 28, 56, 0.6);
-      border: 1px solid rgba(188, 19, 254, 0.2);
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.14);
       border-radius: 12px;
       padding: 10px 14px;
-      color: #fff;
+      color: #0f0d1e;
       font-size: 14px;
       outline: none;
       transition: border-color 0.3s;
       font-family: 'Geist', sans-serif;
     }
     .chatbot-input:focus {
-      border-color: #bc13fe;
+      border-color: var(--primary);
     }
     .chatbot-send-btn {
-      background: #bc13fe;
+      background: var(--primary);
       border: none;
       width: 40px;
       height: 40px;
@@ -1250,11 +2072,10 @@
       transition: background 0.3s;
     }
     .chatbot-send-btn:hover {
-      background: #df43ff;
+      background: #7b0bb6;
     }
     .chatbot-send-btn svg {
       fill: #fff;
-      transform: rotate(0deg);
     }
     .typing-dots {
       display: flex;
@@ -1264,7 +2085,7 @@
     .typing-dot {
       width: 6px;
       height: 6px;
-      background: var(--outline);
+      background: #6e6a82;
       border-radius: 50%;
       animation: bounceDot 1.2s infinite;
     }
@@ -1272,9 +2093,9 @@
     .typing-dot:nth-child(3) { animation-delay: 0.4s; }
 
     @keyframes pulseGreen {
-      0% { box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(0, 255, 102, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(0, 255, 102, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(4, 138, 87, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(4, 138, 87, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(4, 138, 87, 0); }
     }
     @keyframes bounceDot {
       0%, 100% { transform: translateY(0); }
@@ -1294,6 +2115,7 @@
         right: 16px;
       }
     }
+  
   </style>
 </head>
 <body>
@@ -1302,43 +2124,133 @@
   <canvas id="canvas-bg"></canvas>
 
   <!-- Light Pillar Background -->
-  <div id="light-pillar-bg" style="mix-blend-mode: screen; opacity: 0.65;"></div>
+  <div id="light-pillar-bg" style="display: none;"></div>
 
   <!-- Scanline effect -->
   <div class="scanline"></div>
 
 
 
-  <!-- Nav -->
+  <!-- Nav (Redline Cybersecurity Style) -->
   <nav>
-    <!-- Logo -->
-    <a class="nav-logo" href="#">
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M13 2L3 6.5V13.5C3 18.75 7.4 23.68 13 25C18.6 23.68 23 18.75 23 13.5V6.5L13 2Z" fill="#bc13fe" fill-opacity="0.25" stroke="#bc13fe" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M9 13l3 3 5-5" stroke="#ebb2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Aepttas Shield
+    <!-- Logo (Exact Official Aepttas Technologies Logo) -->
+    <a class="nav-logo" href="#" title="Aepttas Technologies">
+      <img src="aepttas-logo.png" alt="Aepttas Technologies Logo" class="nav-brand-img">
     </a>
 
-    <!-- Center nav links -->
+    <!-- Center nav links with Redline dropdown carets -->
     <ul class="nav-links">
-      <li><a href="#hero" class="active" id="nav-product">Product</a></li>
-      <li><a href="#features" id="nav-solutions">Solutions</a></li>
-      <li><a href="#terminal-section" id="nav-intelligence">Intelligence</a></li>
-      <li><a href="#pricing-section" id="nav-pricing">Pricing</a></li>
+      <li class="nav-item">
+        <a href="#about-section" class="nav-link" id="nav-company">Company</a>
+      </li>
+
+      <li class="nav-item">
+        <a href="#solutions-section" class="nav-link" id="nav-solutions">
+          Solutions
+          <svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="nav-dropdown">
+          <a href="#solutions-section" class="nav-dropdown-item">
+            <div class="nav-dd-title">Technology Solutions</div>
+            <div class="nav-dd-desc">Cybersecurity, Full-Stack, Mobile, Cloud &amp; AI</div>
+          </a>
+          <a href="#attack-surface-section" class="nav-dropdown-item">
+            <div class="nav-dd-title">Perimeter Hardening</div>
+            <div class="nav-dd-desc">Continuous attack surface reduction &amp; 0-exploit policy</div>
+          </a>
+          <a href="#methodology-section" class="nav-dropdown-item">
+            <div class="nav-dd-title">Testing Methodology (6 Stages)</div>
+            <div class="nav-dd-desc">Scope, onboard, offensive test, remediate &amp; verify</div>
+          </a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a href="shield-xdr.html" class="nav-link" id="nav-shield-xdr">
+          Shield XDR
+          <svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="nav-dropdown">
+          <a href="shield-xdr.html" class="nav-dropdown-item">
+            <div class="nav-dd-title">Shield XDR Overview</div>
+            <div class="nav-dd-desc">Flagship AI-Powered Mobile Security Suite</div>
+          </a>
+          <a href="shield-xdr.html#modules-explorer" class="nav-dropdown-item">
+            <div class="nav-dd-title">8 Security Modules</div>
+            <div class="nav-dd-desc">Malware, CVE, Caller Intel, Geo, Parental &amp; Child Mode</div>
+          </a>
+          <a href="shield-xdr.html#architecture" class="nav-dropdown-item">
+            <div class="nav-dd-title">Architecture &amp; Tech Stack</div>
+            <div class="nav-dd-desc">React Native, FastAPI, PostgreSQL &amp; Docker</div>
+          </a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a href="#terminal-section" class="nav-link" id="nav-intelligence">
+          Intelligence
+          <svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="nav-dropdown">
+          <a href="#terminal-section" class="nav-dropdown-item">
+            <div class="nav-dd-title">Live Threat Feed</div>
+            <div class="nav-dd-desc">Streaming honeypot &amp; edge telemetry log monitor</div>
+          </a>
+          <a href="javascript:void(0)" onclick="document.getElementById('chatbot-trigger').click()" class="nav-dropdown-item">
+            <div class="nav-dd-title">Aegis AI Copilot</div>
+            <div class="nav-dd-desc">Real-time incident consultation powered by Gemini AI</div>
+          </a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a href="#pricing-section" class="nav-link" id="nav-pricing">Pricing</a>
+      </li>
+
+      <li class="nav-item">
+        <a href="#contact-section" class="nav-link" id="nav-contact">Contact</a>
+      </li>
     </ul>
 
     <!-- Right controls -->
     <div class="nav-right">
-      <button class="nav-login" id="nav-login-btn">Login</button>
-      <button class="nav-btn" id="nav-get-started-btn">
-        GET STARTED
+      <a class="nav-login" id="nav-login-btn" href="shield-xdr.html" style="text-decoration:none;">Shield XDR</a>
+      <button class="nav-btn" id="nav-get-started-btn" onclick="document.getElementById('contact-section').scrollIntoView({behavior: 'smooth'})">
+        Contact Us
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <path d="M3 7h8M7.5 4l3 3-3 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 7h8M7.5 4l3 3-3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
+      </button>
+      <button class="nav-mobile-toggle" id="nav-mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#about-section" class="mobile-nav-link">About AEPTTAS Technologies</a>
+    <a href="#solutions-section" class="mobile-nav-link">Our Technology Solutions</a>
+    <a href="shield-xdr.html" class="mobile-nav-link">Aepttas Shield XDR</a>
+    <div class="mobile-nav-sub">
+      <a href="shield-xdr.html">Product Overview</a>
+      <a href="shield-xdr.html#modules-explorer">8 Security Modules</a>
+      <a href="shield-xdr.html#architecture">Architecture &amp; Stack</a>
+    </div>
+    <a href="#attack-surface-section" class="mobile-nav-link">Perimeter Hardening</a>
+    <a href="#terminal-section" class="mobile-nav-link">Live Threat Feed</a>
+    <a href="#pricing-section" class="mobile-nav-link">Pricing</a>
+    <a href="#contact-section" class="mobile-nav-link">Contact Us</a>
+    <div class="mobile-drawer-cta">
+      <a href="shield-xdr.html" class="ent-btn-primary">Explore Shield XDR</a>
+    </div>
+  </div>
 
   <!-- Hero -->
   <section id="hero">
@@ -1346,80 +2258,96 @@
     <div class="hero-left">
       <div class="hero-badge">
         <span class="hero-badge-dot"></span>
-        System Online &amp; Active
+        System Online &amp; Active — Aegis Core v2.6.1
       </div>
 
       <h1 class="hero-title">
-        Digital Fortification for
-        <span class="purple-line">Your Family's Peace of Mind</span>
+        Securing the Digital World
+        <span class="purple-line">Through Intelligent Technology</span>
       </h1>
 
       <p class="hero-sub">
-        Deploy <span class="hl">enterprise-grade intelligence</span> to protect your loved ones
-        across all digital frontiers. <span class="hl">Real-time threat detection</span>, precise
-        geolocation, and <span class="hl">advanced network shielding</span> in one cohesive
-        command center.
+        <span class="hl">AEPTTAS Technologies</span> develops innovative software,
+        <span class="hl">intelligent security solutions</span>, and scalable digital products
+        designed to protect businesses and empower the connected world.
       </p>
 
-      <div class="hero-download-label">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <circle cx="7" cy="5" r="2.5" stroke="#bc13fe" stroke-width="1.4"/>
-          <path d="M2 12c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="#bc13fe" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
-        Download Aegis
-      </div>
-
-      <div class="hero-actions">
-        <button class="btn-primary" id="hero-android-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff">
-            <path d="M17.523 15.34l1.43-2.477a.5.5 0 00-.866-.5l-1.448 2.508A8.985 8.985 0 0112 14a8.985 8.985 0 01-4.639 1.871L5.913 13.36a.5.5 0 00-.866.5l1.43 2.477C4.062 17.5 2.5 19.573 2.5 22h19c0-2.427-1.562-4.5-3.977-4.66zM8.5 10a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2z"/>
-          </svg>
-          Android
-        </button>
-        <button class="btn-ghost" id="hero-ios-btn">Apple iOS</button>
-        <button class="btn-ghost" id="hero-intel-btn">View Threat Intel</button>
+      <div class="hero-actions" style="margin-top: 24px;">
+        <a href="#solutions-section" class="btn-primary" id="hero-solutions-btn" style="text-decoration:none;">
+          Explore Our Solutions
+        </a>
+        <a href="shield-xdr.html" class="btn-ghost" id="hero-xdr-btn" style="text-decoration:none;">
+          Discover Shield XDR
+        </a>
+        <a href="#contact-section" class="btn-ghost" id="hero-contact-btn" style="text-decoration:none;">
+          Contact Us
+        </a>
       </div>
     </div>
 
-    <!-- Right column: shield + floating cards -->
-    <div class="hero-right">
-      <!-- Top-left card: Threats Blocked -->
-      <div class="hero-card card-top-left">
-        <div class="hero-card-icon orange">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L4 6v6c0 5.25 3.4 10.18 8 11.5C16.6 22.18 20 17.25 20 12V6L12 2z" fill="rgba(255,160,50,0.3)" stroke="#ffa032" stroke-width="1.5"/>
-            <path d="M9 12l2 2 4-4" stroke="#ffa032" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div>
-          <div class="hero-card-label">Threats Blocked</div>
-          <div class="hero-card-value" id="hero-stat-threats">12,408</div>
-        </div>
-      </div>
+    <!-- Right column: 3D Holographic Shield + Floating HUD Cards -->
+    <div class="hero-right" id="hero-3d-stage">
+      <div class="hero-3d-hologram" id="hero-3d-hologram">
+        <!-- Concentric Rotating HUD Rings -->
+        <div class="hero-hud-ring outer"></div>
+        <div class="hero-hud-ring mid"></div>
+        <div class="hero-hud-ring inner"></div>
+        <div class="hero-hud-crosshairs"></div>
 
-      <!-- Center shield -->
-      <div class="shield-wrap">
-        <div class="shield-glow"></div>
-        <img class="shield-img" src="shield.png" alt="Aepttas Shield Logo">
-      </div>
-
-      <!-- Bottom-right card: Active Devices -->
-      <div class="hero-card card-bottom-right">
-        <div class="hero-card-icon purple">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" stroke="#bc13fe" stroke-width="1.5"/>
-            <circle cx="12" cy="12" r="4" fill="rgba(188,19,254,0.35)" stroke="#bc13fe" stroke-width="1.2"/>
-          </svg>
+        <!-- Center Shield -->
+        <div class="shield-wrap">
+          <div class="shield-glow"></div>
+          <img class="shield-img" src="shield.png" alt="Aepttas Shield Logo">
         </div>
-        <div>
-          <div class="hero-card-label">Active Devices</div>
-          <div class="hero-card-value">4 Secured</div>
+
+        <!-- Top-left card: Threats Blocked -->
+        <div class="hero-card card-top-left">
+          <div class="hero-card-icon orange">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 6v6c0 5.25 3.4 10.18 8 11.5C16.6 22.18 20 17.25 20 12V6L12 2z" fill="rgba(255,160,50,0.3)" stroke="#ffa032" stroke-width="1.5"/>
+              <path d="M9 12l2 2 4-4" stroke="#ffa032" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="hero-card-label">Threats Blocked</div>
+            <div class="hero-card-value" id="hero-stat-threats">
+              12,408 <span class="ping-dot"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle-right badge: Hardened Services -->
+        <div class="hero-card card-badge-right">
+          <div class="hero-card-icon green">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#00f59b" stroke-width="1.5"/>
+              <path d="M8 12l3 3 5-5" stroke="#00f59b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="hero-card-label">Exploits Allowed</div>
+            <div class="hero-card-value" style="color: #00f59b;">0 (Zero)</div>
+          </div>
+        </div>
+
+        <!-- Bottom-right card: Active Devices -->
+        <div class="hero-card card-bottom-right">
+          <div class="hero-card-icon purple">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#bc13fe" stroke-width="1.5"/>
+              <circle cx="12" cy="12" r="4" fill="rgba(188,19,254,0.35)" stroke="#bc13fe" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="hero-card-label">Active Devices</div>
+            <div class="hero-card-value">4 Secured</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Stats -->
+  <!-- Stats Strip -->
   <div class="stats-strip">
     <div class="stat-item">
       <div class="stat-value" id="stat-1">0</div>
@@ -1438,6 +2366,523 @@
       <div class="stat-label">Nodes Protected</div>
     </div>
   </div>
+
+  <!-- B. ABOUT AEPTTAS TECHNOLOGIES -->
+  <section id="about-section" class="ent-section">
+    <div class="about-grid">
+      <div>
+        <div class="ent-eyebrow">// ABOUT AEPTTAS TECHNOLOGIES</div>
+        <h2 class="ent-title">Technology &amp; Cybersecurity Engineering</h2>
+        <p class="ent-subtitle" style="margin-bottom:24px;">
+          AEPTTAS Technologies is a technology and cybersecurity-focused development organization dedicated to building resilient software systems, mobile security applications, and cloud-ready digital platforms.
+        </p>
+        <div class="about-panel">
+          <div class="about-panel-badge">CORE ENGINEERING FOCUS</div>
+          <h3>Integrated Security &amp; Software Craftsmanship</h3>
+          <p>
+            From cross-platform mobile security suites to modular REST APIs and intelligent automation, our engineering approach unites modern application development with practical digital protection.
+          </p>
+          <ul class="about-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8e0ed0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Security-conscious architecture from interface to database
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8e0ed0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Modular full-stack &amp; mobile engineering workflows
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8e0ed0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Practical AI &amp; cloud-enabled system integration
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="about-pillars">
+        <div class="about-pillar">
+          <div class="about-pillar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h3>Software Development</h3>
+          <p>Structured, maintainable software systems engineered for clarity and reliability.</p>
+        </div>
+        <div class="about-pillar">
+          <div class="about-pillar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <h3>Full-Stack Applications</h3>
+          <p>Cohesive web interfaces backed by modular Python APIs and relational persistence.</p>
+        </div>
+        <div class="about-pillar">
+          <div class="about-pillar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Cybersecurity Solutions</h3>
+          <p>Mobile risk assessment, vulnerability intelligence, and perimeter hardening tools.</p>
+        </div>
+        <div class="about-pillar">
+          <div class="about-pillar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+          <h3>Mobile Applications</h3>
+          <p>Cross-platform React Native &amp; TypeScript mobile experiences built for everyday protection.</p>
+        </div>
+        <div class="about-pillar">
+          <div class="about-pillar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div>
+          <h3>Cloud-Enabled Solutions</h3>
+          <p>Containerized backend configurations designed for portable cloud deployment.</p>
+        </div>
+        <div class="about-pillar">
+          <div class="about-pillar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div>
+          <h3>Intelligent Integration</h3>
+          <p>AI-assisted guidance and automated telemetry workflows integrated responsibly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C. OUR TECHNOLOGY SOLUTIONS -->
+  <section id="solutions-section" class="ent-light-band">
+    <div class="ent-section">
+      <div class="ent-section-header center">
+        <div class="ent-eyebrow">// OUR TECHNOLOGY SOLUTIONS</div>
+        <h2 class="ent-title">Capabilities Across the Digital Stack</h2>
+        <p class="ent-subtitle">
+          Six core engineering and cybersecurity disciplines powering AEPTTAS products and client solutions.
+        </p>
+      </div>
+
+      <div class="solutions-grid">
+        <article class="solution-card">
+          <div>
+            <div class="solution-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>Cybersecurity Solutions</h3>
+            <p>Endpoint risk assessment, vulnerability intelligence, caller scam awareness, and attack surface hardening.</p>
+          </div>
+          <button class="solution-learn-btn" data-solution-key="cybersecurity">Learn More &rarr;</button>
+        </article>
+
+        <article class="solution-card">
+          <div>
+            <div class="solution-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <h3>Full-Stack Development</h3>
+            <p>End-to-end web interfaces, FastAPI backend services, and PostgreSQL relational data architectures.</p>
+          </div>
+          <button class="solution-learn-btn" data-solution-key="fullstack">Learn More &rarr;</button>
+        </article>
+
+        <article class="solution-card">
+          <div>
+            <div class="solution-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+            <h3>Mobile Application Development</h3>
+            <p>Cross-platform React Native and TypeScript mobile applications with native device integrations.</p>
+          </div>
+          <button class="solution-learn-btn" data-solution-key="mobile">Learn More &rarr;</button>
+        </article>
+
+        <article class="solution-card">
+          <div>
+            <div class="solution-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div>
+            <h3>Cloud Technology</h3>
+            <p>Dockerized services, serverless API endpoints, and cloud deployment configurations built for portability.</p>
+          </div>
+          <button class="solution-learn-btn" data-solution-key="cloud">Learn More &rarr;</button>
+        </article>
+
+        <article class="solution-card">
+          <div>
+            <div class="solution-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+            <h3>AI &amp; Intelligent Automation</h3>
+            <p>Gemini AI assistant workflows, automated heuristic classification, and interactive security triage.</p>
+          </div>
+          <button class="solution-learn-btn" data-solution-key="ai">Learn More &rarr;</button>
+        </article>
+
+        <article class="solution-card">
+          <div>
+            <div class="solution-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+            <h3>Software Engineering</h3>
+            <p>Clean modular architecture, typed API contracts, and maintainable component-driven systems.</p>
+          </div>
+          <button class="solution-learn-btn" data-solution-key="engineering">Learn More &rarr;</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- D. FEATURED PRODUCT — AEPTTAS SHIELD XDR -->
+  <section id="shield-xdr-featured" class="ent-dark-band">
+    <div class="ent-section">
+      <div class="xdr-featured-grid">
+        <div>
+          <div class="ent-eyebrow">// FLAGSHIP PRODUCT</div>
+          <h2 class="ent-title">AEPTTAS SHIELD XDR</h2>
+          <p style="font-size:19px; font-weight:600; color:#ebb2ff; margin-bottom:14px;">
+            Intelligent Protection. Comprehensive Mobile Security.
+          </p>
+          <p class="ent-subtitle">
+            Aepttas Shield XDR is a comprehensive mobile security application designed to bring multiple digital safety and device protection capabilities together in a unified platform.
+          </p>
+
+          <div class="xdr-cap-grid">
+            <div class="xdr-cap-pill" data-open-module="malware"><span class="xdr-cap-dot"></span>Malware Analysis</div>
+            <div class="xdr-cap-pill" data-open-module="vulnerability"><span class="xdr-cap-dot"></span>Vulnerability Detection</div>
+            <div class="xdr-cap-pill" data-open-module="caller"><span class="xdr-cap-dot"></span>Caller Intelligence</div>
+            <div class="xdr-cap-pill" data-open-module="geotracking"><span class="xdr-cap-dot"></span>Geo Tracking</div>
+            <div class="xdr-cap-pill" data-open-module="parental"><span class="xdr-cap-dot"></span>Parental Control</div>
+            <div class="xdr-cap-pill" data-open-module="childmode"><span class="xdr-cap-dot"></span>Child Safety Mode</div>
+            <div class="xdr-cap-pill" data-open-module="dashboard"><span class="xdr-cap-dot"></span>Security Dashboard</div>
+            <div class="xdr-cap-pill" data-open-module="authentication"><span class="xdr-cap-dot"></span>Authentication</div>
+          </div>
+
+          <a href="shield-xdr.html" class="ent-btn-primary">
+            Explore Shield XDR
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <div class="xdr-visual-stage">
+          <div class="xdr-phone-frame">
+            <div class="xdr-phone-notch"></div>
+            <div class="xdr-phone-screen">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span style="font-family:'Space Mono',monospace; font-size:10px; color:#ebb2ff;">SHIELD XDR</span>
+                <span class="xdr-status-chip">8 MODULES</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                <img src="aepttas-shield.png" alt="Aepttas Shield XDR" style="width:38px; height:38px; object-fit:contain;">
+                <div>
+                  <div style="font-size:13.5px; font-weight:700;">DashboardScreen.tsx</div>
+                  <div style="font-size:10.5px; color:#b6add4;">Unified Security Suite</div>
+                </div>
+              </div>
+              <div class="xdr-mini-row"><span>APK Risk Scan</span><span style="color:#ebb2ff; font-size:11px;">Heuristic</span></div>
+              <div class="xdr-mini-row"><span>CVE &amp; CERT-In</span><span style="color:#ebb2ff; font-size:11px;">Advisories</span></div>
+              <div class="xdr-mini-row"><span>Caller Alerts</span><span style="color:#ebb2ff; font-size:11px;">Scam Guard</span></div>
+              <div class="xdr-mini-row"><span>Child Link &amp; SOS</span><span style="color:#ebb2ff; font-size:11px;">QR Pairing</span></div>
+            </div>
+            <div class="xdr-mockup-caption">Illustrative Mobile Mockup</div>
+          </div>
+
+          <div class="xdr-dash-panel">
+            <div style="font-family:'Space Mono',monospace; font-size:10.5px; color:#ebb2ff; margin-bottom:6px;">SECURITY SUITE</div>
+            <div style="font-size:15px; font-weight:700; margin-bottom:10px;">Unified Control Center</div>
+            <div class="xdr-mini-row"><span>Frontend</span><span class="xdr-status-chip">React Native</span></div>
+            <div class="xdr-mini-row"><span>API</span><span class="xdr-status-chip">FastAPI</span></div>
+            <div class="xdr-mini-row"><span>Database</span><span class="xdr-status-chip">PostgreSQL</span></div>
+            <div class="xdr-mini-row"><span>Containers</span><span class="xdr-status-chip">Docker</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTED SHIELD XDR 8 SECURITY MODULES ON HOMEPAGE -->
+  <section id="home-modules-section" class="ent-light-band">
+    <div class="ent-section">
+      <div class="ent-section-header center">
+        <div class="ent-eyebrow">// SHIELD XDR SECURITY MODULES</div>
+        <h2 class="ent-title">Eight Integrated Protection Modules</h2>
+        <p class="ent-subtitle">
+          Explore the complete mobile security suite directly from our homepage. Click any module to inspect its capabilities, screen mapping, and illustrative interface mockup.
+        </p>
+      </div>
+
+      <div class="modules-grid" id="modules-grid"></div>
+
+      <div style="text-align:center; margin-top:42px; display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+        <a href="shield-xdr.html" class="ent-btn-primary">Open Full Shield XDR Product Page</a>
+        <a href="shield-xdr.html#architecture" class="ent-btn-light-outline">View Architecture &amp; Tech Stack</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── REDLINE-STYLE 3D HARDENED PERIMETER & SCANNING VISUALIZATION SECTION ─── -->
+  <section id="attack-surface-section">
+    <div class="as-header reveal">
+      <div class="section-label">// PERIMETER HARDENING</div>
+      <h2 class="section-title">Zero Exploitable Vectors.<br><span class="purple-line" style="color: var(--primary);">Continuous Attack Surface Hardening.</span></h2>
+      <p class="as-header-sub">
+        Watch Aepttas offensive security automation identify, test, and permanently seal exposed service vectors across your enterprise perimeter in real time.
+      </p>
+    </div>
+
+    <!-- Live Controls Header Bar -->
+    <div class="as-control-bar reveal">
+      <div class="as-status-tracker">
+        <span>Current Status:</span>
+        <div class="as-status-badge scanning" id="as-live-status-badge">
+          <span class="ping-dot" id="as-status-ping-dot" style="background:#ff3344; box-shadow:0 0 8px #ff3344;"></span>
+          <span id="as-status-badge-text">12 VULNERABLE TARGETS</span>
+        </div>
+      </div>
+      <div class="as-actions-group">
+        <button class="as-mode-tab active" id="tab-btn-radar" title="View interactive radial network visualizer">Network Radar</button>
+        <button class="as-mode-tab" id="tab-btn-methodology" title="View 6-stage testing methodology">Methodology (6 Stages)</button>
+        <button class="as-replay-btn" id="as-replay-btn" title="Re-run the live vulnerability remediation scan">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Re-run Scan
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Container Matching the Attached Image Reference -->
+    <div class="as-container reveal" id="as-interactive-card">
+      
+      <!-- Left Column: 3D Radar Wheel Stage -->
+      <div class="as-radar-panel" id="as-radar-panel">
+        
+        <!-- Top Metrics Header -->
+        <div class="as-top-stats">
+          <div class="as-stat-box left">
+            <div class="as-stat-tag">EXPLOITABLE</div>
+            <div class="as-stat-num exploitable danger" id="as-stat-exploitable">12</div>
+          </div>
+          <div class="as-stat-box right">
+            <div class="as-stat-tag">SERVICES HARDENED</div>
+            <div class="as-stat-num hardened" id="as-stat-hardened">0/12</div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Wheel Radar -->
+        <div class="as-wheel-stage" id="as-wheel-stage">
+          <div class="as-wheel-3d" id="as-wheel-3d">
+            <!-- Full network green pulse wave ring -->
+            <div class="as-network-pulse" id="as-network-pulse"></div>
+
+            <!-- Two concentric circular guide rings -->
+            <div class="as-radar-ring ring-outer"></div>
+            <div class="as-radar-ring ring-inner"></div>
+
+            <!-- Rotating Radar Sweep Beam -->
+            <div class="as-radar-sweep" id="as-radar-sweep"></div>
+
+            <!-- SVG Spoke Lines & Traveling Pulses -->
+            <svg class="as-spokes-svg" viewBox="0 0 370 370" id="as-spokes-svg">
+              <!-- Drawn by JavaScript for 100% precision -->
+            </svg>
+
+            <!-- Center Core Node with Official AT Shield -->
+            <div class="as-center-node" id="as-center-node" title="Aepttas Protected Core (YOUR BIZ)">
+              <div class="as-core-pulse" id="as-core-pulse"></div>
+              <div class="as-core-inner">
+                <img src="aepttas-shield.png" alt="AT Shield Logo" class="as-core-shield-img" id="as-core-shield-img">
+                <div class="as-core-label" id="as-core-label">YOUR BIZ</div>
+              </div>
+            </div>
+
+            <!-- 12 Perimeter Nodes -->
+            <div class="as-nodes-wrapper" id="as-nodes-container">
+              <!-- 12 nodes injected & positioned mathematically by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Dynamic HUD Tooltip on Node Hover -->
+          <div class="as-node-tooltip" id="as-node-tooltip">
+            <div class="as-tt-title" id="as-tt-title">443 / HTTPS</div>
+            <div class="as-tt-desc" id="as-tt-desc">TLS 1.3 Strict Transport Security</div>
+            <div class="as-tt-status" id="as-tt-status">● HARDENED (0 EXPLOITS)</div>
+          </div>
+        </div>
+
+        <!-- Bottom Status Banner matching reference screenshot -->
+        <div class="as-bottom-banner">
+          <div class="as-bottom-pill" id="as-bottom-pill">
+            <span class="as-pill-dot" id="as-pill-dot"></span>
+            <span id="as-pill-text">12 VULNERABLE TARGETS DETECTED</span>
+          </div>
+          <div class="as-bottom-caption" id="as-bottom-caption">same services, still exposed, no longer exploitable</div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Dynamic Panel (View A: Telemetry Cards | View B: Methodology Panel) -->
+      <div class="as-dynamic-right" id="as-dynamic-right">
+        
+        <!-- View A: 4 Capability Cards -->
+        <div class="as-cards-panel" id="as-cards-panel">
+          <div class="as-feature-card active" data-tab="0">
+            <div class="as-fc-icon icon-shield">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L4 6v6c0 5.25 3.4 10.18 8 11.5C16.6 22.18 20 17.25 20 12V6L12 2z" stroke="#ff5555" stroke-width="1.8" fill="rgba(255, 85, 85, 0.15)" stroke-linejoin="round"/>
+                <path d="M9 12l2 2 4-4" stroke="#ff5555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="as-fc-content">
+              <h3 class="as-fc-title">Reduce Attack Surface</h3>
+              <p class="as-fc-desc">
+                We find what is exploitable across every exposed service and help you fix it, so what is public is no longer a way in.
+              </p>
+            </div>
+          </div>
+
+          <div class="as-feature-card" data-tab="1">
+            <div class="as-fc-icon icon-scan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="3.5" stroke="#bc13fe" stroke-width="1.8"/>
+                <path d="M3 9V5a2 2 0 012-2h4M15 3h4a2 2 0 012 2v4M21 15v4a2 2 0 01-2 2h-4M9 21H5a2 2 0 01-2-2v-4" stroke="#bc13fe" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="as-fc-content">
+              <h3 class="as-fc-title">Uncover Security Gaps</h3>
+              <p class="as-fc-desc">
+                Scanners find patterns. Our testers find the chained, logic-level flaws that lead to real compromise.
+              </p>
+            </div>
+          </div>
+
+          <div class="as-feature-card" data-tab="2">
+            <div class="as-fc-icon icon-test">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6 2 2-6-3.5-3.5" stroke="#ebb2ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.5 6.5L6.5 9.5M14.5 14.5l3 3" stroke="#ebb2ff" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="as-fc-content">
+              <h3 class="as-fc-title">Test Security Controls</h3>
+              <p class="as-fc-desc">
+                Real attacker techniques against your WAF, MFA, EDR, and segmentation, with proof of what held.
+              </p>
+            </div>
+          </div>
+
+          <div class="as-feature-card" data-tab="3">
+            <div class="as-fc-icon icon-report">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M3 12h4l3 8 4-16 3 8h4" stroke="#00f59b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="as-fc-content">
+              <h3 class="as-fc-title">Real-Time Reporting</h3>
+              <p class="as-fc-desc">
+                Findings reach your team the moment they are confirmed, then move through fix and retest.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- View B: 6-Stage Methodology Panel (from Reference Video) -->
+        <div class="as-methodology-panel" id="as-methodology-panel">
+          <div class="methodology-eyebrow">
+            <span class="ping-dot" style="background:#ff3344; box-shadow:0 0 8px #ff3344;"></span>
+            METHODOLOGY
+          </div>
+          <h3 class="methodology-title">How we test, from the first call to the closed finding</h3>
+          
+          <div class="methodology-grid">
+            <div class="methodology-step">
+              <div class="step-num">01</div>
+              <div class="step-title">Scope &amp; agree</div>
+              <div class="step-desc">Define target assets, rules of engagement, and threat boundaries with zero business interruption.</div>
+            </div>
+            
+            <div class="methodology-step">
+              <div class="step-num">02</div>
+              <div class="step-title">Onboard &amp; kick off</div>
+              <div class="step-desc">Establish secure comms, verify target credentials, and initialize baseline telemetry.</div>
+            </div>
+            
+            <div class="methodology-step">
+              <div class="step-num">03</div>
+              <div class="step-title">Test</div>
+              <div class="step-desc">Execute automated offensive exploits, logic chaining, and deep penetration testing across all perimeter nodes.</div>
+            </div>
+            
+            <div class="methodology-step">
+              <div class="step-num">04</div>
+              <div class="step-title">Remediate &amp; retest</div>
+              <div class="step-desc">Deliver direct engineering patch guidance and immediately re-attack fixes to ensure holes are closed.</div>
+            </div>
+            
+            <div class="methodology-step">
+              <div class="step-num">05</div>
+              <div class="step-title">Report &amp; close out</div>
+              <div class="step-desc">Provide board-ready compliance reports, CVSS rankings, and verified hardening attestations.</div>
+            </div>
+            
+            <div class="methodology-step">
+              <div class="step-num">06</div>
+              <div class="step-title">Final verification</div>
+              <div class="step-desc">Continuous perimeter telemetry verification confirming zero remaining attack routes into the core.</div>
+            </div>
+          </div>
+
+          <a href="#methodology-section" class="methodology-btn" id="as-read-methodology-btn">
+            Read the methodology
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── EXPANDED DETAILED METHODOLOGY SECTION (Target for "Read the methodology →") ─── -->
+  <section id="methodology-section">
+    <div class="ms-header reveal">
+      <div class="section-label" style="color: #ff3344;">// ENGAGEMENT FRAMEWORK</div>
+      <h2 class="section-title">How We Test: The 6-Stage Penetration Workflow</h2>
+      <p class="as-header-sub">
+        A disciplined, end-to-end security audit framework built for modern enterprise infrastructure. Zero business interruption, continuous proof-of-concept validation, and verified remediation.
+      </p>
+    </div>
+
+    <div class="ms-grid reveal">
+      <div class="ms-card">
+        <div class="ms-card-num">01</div>
+        <div class="ms-card-title">Scope &amp; Agree</div>
+        <div class="ms-card-desc">
+          Collaborative definition of all production endpoints, cloud VPCs, mobile runtimes, and third-party APIs. We define strict rules of engagement, rate limits, and escalation channels to guarantee zero business impact.
+        </div>
+        <span class="ms-deliverable">Deliverable: Signed Rules of Engagement (RoE)</span>
+      </div>
+
+      <div class="ms-card">
+        <div class="ms-card-num">02</div>
+        <div class="ms-card-title">Onboard &amp; Kick Off</div>
+        <div class="ms-card-desc">
+          Immediate provisioning into the Aegis telemetry workspace. We establish PGP-encrypted communication channels, whitelist test harnesses, verify target ownership, and establish baseline network telemetry.
+        </div>
+        <span class="ms-deliverable">Deliverable: Baseline Telemetry Check</span>
+      </div>
+
+      <div class="ms-card">
+        <div class="ms-card-num">03</div>
+        <div class="ms-card-title">Active Test Execution</div>
+        <div class="ms-card-desc">
+          Offensive manual testing chained with automated heuristic fuzzing. Our certified analysts test for authorization bypasses, business logic flaws, cryptographic weaknesses, and multi-step exploit pivots across all 12 perimeter nodes.
+        </div>
+        <span class="ms-deliverable">Deliverable: Live Findings Dashboard Stream</span>
+      </div>
+
+      <div class="ms-card">
+        <div class="ms-card-num">04</div>
+        <div class="ms-card-title">Remediate &amp; Retest</div>
+        <div class="ms-card-desc">
+          As vulnerabilities are discovered, actionable remediation patches and code diffs are supplied immediately. Once your engineering team deploys a fix, we immediately re-attack the target to verify exploit elimination.
+        </div>
+        <span class="ms-deliverable">Deliverable: Verified Patch Validation</span>
+      </div>
+
+      <div class="ms-card">
+        <div class="ms-card-num">05</div>
+        <div class="ms-card-title">Report &amp; Close Out</div>
+        <div class="ms-card-desc">
+          Comprehensive, board-level executive summaries paired with granular technical proof-of-concepts, CVSS 3.1 scoring, and compliance mapping for SOC 2, ISO 27001, and HIPAA mandates.
+        </div>
+        <span class="ms-deliverable">Deliverable: Executive &amp; Technical Audit Report</span>
+      </div>
+
+      <div class="ms-card">
+        <div class="ms-card-num">06</div>
+        <div class="ms-card-title">Final Verification</div>
+        <div class="ms-card-desc">
+          Continuous perimeter monitoring attestation confirming that all 12 services remain locked, firewalled, and free of known ingress vectors. We supply the formal public Attestation Letter and compliance seal.
+        </div>
+        <span class="ms-deliverable">Deliverable: Formal Attestation Letter</span>
+      </div>
+    </div>
+  </section>
 
     <!-- Features (CardSwap) -->
   <section id="features">
@@ -1610,7 +3055,7 @@
           </li>
           <li>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bc13fe" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Parental Shield Time Limits
+            Zero-Trust Access Policies
           </li>
           <li>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bc13fe" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -1652,108 +3097,6 @@
     </div>
   </section>
 
-  <!-- Scroll Stack Section -->
-  <section id="scroll-stack-section">
-    <div class="section-label reveal">// APPLICATION FEATURES</div>
-    <h2 class="section-title reveal" style="margin: 0 auto 16px; max-width: none;">Interactive Walkthrough</h2>
-    <p class="reveal" style="font-size: 15px; color: var(--on-surface-variant); max-width: 500px; margin: 0 auto 48px; line-height: 1.6;">
-      Scroll through the cards to explore the detailed interfaces and capabilities of the Aepttas Shield mobile security suite.
-    </p>
-
-    <div class="scroll-stack-scroller reveal">
-      <div class="scroll-stack-inner">
-        
-        <!-- Card 1: Secure Dashboard -->
-        <div class="scroll-stack-card">
-          <div class="ssc-left">
-            <h3>Secure Dashboard</h3>
-          </div>
-          <div class="ssc-center">
-            <div class="ssc-image-circle">
-              <img src="stack-item1.jpg" alt="Secure Dashboard screen">
-            </div>
-            <div class="ssc-btn">
-              <span class="ssc-btn-icon">&#x2197;</span>
-            </div>
-          </div>
-          <div class="ssc-right">
-            <p>
-              Get a bird's-eye view of your family's digital health. Keep track of threats detected, active nodes, 
-              real-time threat intel sync, and secure connections with a 100/100 nominal protection score.
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 2: Malware Analysis -->
-        <div class="scroll-stack-card">
-          <div class="ssc-left">
-            <h3>Malware Analysis</h3>
-          </div>
-          <div class="ssc-center">
-            <div class="ssc-image-circle">
-              <img src="stack-item2.jpg" alt="Malware Analysis screen">
-            </div>
-            <div class="ssc-btn">
-              <span class="ssc-btn-icon">&#x2197;</span>
-            </div>
-          </div>
-          <div class="ssc-right">
-            <p>
-              Continuous signature scanning combined with heuristic analysis maps application behavior.
-              Isolate suspect installation packages and application runtimes into quarantine automatically.
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 3: Post-Quantum Sign-In -->
-        <div class="scroll-stack-card">
-          <div class="ssc-left">
-            <h3>Secure Vault</h3>
-          </div>
-          <div class="ssc-center">
-            <div class="ssc-image-circle">
-              <img src="stack-item3.jpg" alt="Post-Quantum Sign-In screen">
-            </div>
-            <div class="ssc-btn">
-              <span class="ssc-btn-icon">&#x2197;</span>
-            </div>
-          </div>
-          <div class="ssc-right">
-            <p>
-              Asymmetric key encryption protects logins from interception.
-              Integration with centralized biometric authentication structures ensures that credential vaults are impenetrable.
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 4: Parental Shield -->
-        <div class="scroll-stack-card">
-          <div class="ssc-left">
-            <h3>Parental Shield</h3>
-          </div>
-          <div class="ssc-center">
-            <div class="ssc-image-circle">
-              <img src="stack-item4.jpg" alt="Parental Shield screen">
-            </div>
-            <div class="ssc-btn">
-              <span class="ssc-btn-icon">&#x2197;</span>
-            </div>
-          </div>
-          <div class="ssc-right">
-            <p>
-              Manage screen limits, block malicious categories, track geolocation nodes, 
-              and execute remote lockdown commands to keep kids safe in digital spaces.
-            </p>
-          </div>
-        </div>
-
-        <!-- Spacer for clean release of scroll pinning -->
-        <div class="scroll-stack-end"></div>
-
-      </div>
-    </div>
-  </section>
-
   <!-- Terminal -->
   <section id="terminal-section">
     <div class="section-label reveal">// LIVE CONSOLE</div>
@@ -1769,9 +3112,128 @@
     </div>
   </section>
 
+  <!-- Call to Action & Contact Section -->
+  <section id="contact-section" class="ent-light-band">
+    <div class="ent-section">
+      <div class="contact-grid">
+        <div>
+          <div class="ent-eyebrow">// CONNECT WITH AEPTTAS</div>
+          <h2 class="ent-title">Build a Safer Digital Future with AEPTTAS Technologies</h2>
+          <p class="ent-subtitle" style="margin-bottom:28px;">
+            Discover innovative technology solutions and explore our approach to digital security.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:14px;">
+            <a href="#solutions-section" class="ent-btn-primary">Explore Our Solutions</a>
+            <a href="#aepttas-contact-form" class="ent-btn-light-outline">Contact Our Team</a>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3 style="font-size:20px; font-weight:700; margin-bottom:6px; color:var(--on-surface);">Contact Our Team</h3>
+          <p style="font-size:14px; color:var(--on-surface-variant); margin-bottom:20px;">
+            Reach out regarding Aepttas Shield XDR, cybersecurity engineering, or software development solutions.
+          </p>
+          <form id="aepttas-contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Full Name</label>
+                <input class="form-control" id="contact-name" name="name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email Address</label>
+                <input class="form-control" id="contact-email" name="email" type="email" placeholder="you@company.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-topic">Solution / Topic</label>
+              <select class="form-control" id="contact-topic" name="topic">
+                <option value="Aepttas Shield XDR">Aepttas Shield XDR</option>
+                <option value="Cybersecurity Solutions">Cybersecurity Solutions</option>
+                <option value="Full-Stack & Mobile Development">Full-Stack &amp; Mobile Development</option>
+                <option value="Cloud & AI Automation">Cloud &amp; AI Automation</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea class="form-control" id="contact-message" name="message" rows="4" placeholder="Tell us about your project or security goals..." required></textarea>
+            </div>
+            <button type="submit" class="ent-btn-primary" style="width:100%;">Submit Inquiry</button>
+            <div id="contact-form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions Detail Modal -->
+  <div class="ent-modal-overlay" id="solution-detail-modal" role="dialog" aria-modal="true" aria-labelledby="sol-modal-title">
+    <div class="ent-modal" style="max-width:620px;">
+      <div class="ent-modal-header">
+        <div>
+          <div class="ent-eyebrow" id="sol-modal-eyebrow" style="margin-bottom:6px;">DOMAIN</div>
+          <h2 id="sol-modal-title" style="font-size:24px; font-weight:700; color:var(--on-surface);">Solution Title</h2>
+        </div>
+        <button class="ent-modal-close" id="sol-modal-close" aria-label="Close solution details">&times;</button>
+      </div>
+      <p id="sol-modal-desc" style="font-size:15px; line-height:1.65; color:var(--on-surface-variant);"></p>
+      <ul class="ent-modal-features" id="sol-modal-points"></ul>
+      <div class="ent-modal-footer">
+        <a href="shield-xdr.html" class="ent-btn-primary">Explore Shield XDR</a>
+        <a href="#contact-section" class="ent-btn-light-outline" onclick="document.getElementById('sol-modal-close').click()">Contact Our Team</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shield XDR Module Detail Modal -->
+  <div class="ent-modal-overlay" id="module-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="mod-modal-title">
+    <div class="ent-modal">
+      <div class="ent-modal-header">
+        <div>
+          <div class="ent-eyebrow" id="mod-modal-eyebrow" style="margin-bottom:6px;">MODULE 01</div>
+          <h2 id="mod-modal-title" style="font-size:26px; font-weight:700; color:var(--on-surface);">Module Title</h2>
+          <div class="module-screen-tag" id="mod-modal-screen" style="margin-top:8px;">Screen.tsx</div>
+        </div>
+        <button class="ent-modal-close" id="mod-modal-close" aria-label="Close module details">&times;</button>
+      </div>
+
+      <div class="ent-modal-body">
+        <div>
+          <p id="mod-modal-desc" style="font-size:15.5px; line-height:1.65; color:var(--on-surface-variant);"></p>
+          <h3 style="font-size:14px; font-family:'Space Mono',monospace; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary); margin-top:20px;">Key Capabilities</h3>
+          <ul class="ent-modal-features" id="mod-modal-features"></ul>
+          <div class="ent-modal-note" id="mod-modal-note"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="xdr-phone-frame" style="width:100%; max-width:265px;">
+            <div class="xdr-phone-notch"></div>
+            <div class="xdr-phone-screen" id="mod-modal-mockup"></div>
+          </div>
+          <div class="xdr-mockup-caption" style="color:var(--on-surface-variant); margin-top:10px;">Illustrative UI Mockup</div>
+        </div>
+      </div>
+
+      <div class="ent-modal-footer">
+        <button class="ent-btn-light-outline" id="mod-modal-back">&larr; Back to Overview</button>
+        <div style="display:flex; gap:10px;">
+          <button class="ent-btn-light-outline" id="mod-modal-prev">Previous</button>
+          <button class="ent-btn-primary" id="mod-modal-next">Next Module &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer>
-    <p>© 2026 <span>AEPTTAS</span> — Advanced Endpoint Protection &amp; Threat Telemetry System</p>
+    <img src="aepttas-logo.png" alt="Aepttas Technologies Logo" class="footer-brand-img">
+    <p>© 2026 <span>AEPTTAS TECHNOLOGIES</span> — Cybersecurity &amp; Intelligent Software Engineering</p>
+    <p style="margin-top:8px;">
+      <a href="#about-section" style="color:var(--primary); text-decoration:none; margin:0 8px;">About</a> ·
+      <a href="#solutions-section" style="color:var(--primary); text-decoration:none; margin:0 8px;">Solutions</a> ·
+      <a href="shield-xdr.html" style="color:var(--primary); text-decoration:none; margin:0 8px;">Shield XDR</a> ·
+      <a href="#contact-section" style="color:var(--primary); text-decoration:none; margin:0 8px;">Contact</a>
+    </p>
     <p style="margin-top:8px;">All systems nominal. Last scan: <span id="last-scan-time">—</span></p>
   </footer>
 
@@ -1797,7 +3259,7 @@
         this.vy = (Math.random() - 0.5) * 0.4;
         this.r  = Math.random() * 1.5 + 0.5;
         this.alpha = Math.random() * 0.5 + 0.1;
-        this.color = Math.random() > 0.5 ? '#bc13fe' : '#5d00ff';
+        this.color = Math.random() > 0.5 ? '#8e0ed0' : '#4c00d4';
       }
       update() {
         this.x += this.vx;
@@ -1945,6 +3407,578 @@
         el.textContent = start.toFixed(1) + suffix;
       }, 16);
     }
+  </script>
+
+  <!-- ── 3D HERO INTERACTIVE HOLOGRAM CONTROLLER ── -->
+  <script>
+  (function initHero3D() {
+    const stage = document.getElementById('hero-3d-stage');
+    const holo = document.getElementById('hero-3d-hologram');
+    if (!stage || !holo) return;
+
+    let targetRotX = 0, targetRotY = 0;
+    let currentRotX = 0, currentRotY = 0;
+    let isHovering = false;
+    let raf = null;
+
+    function renderHolo() {
+      currentRotX += (targetRotX - currentRotX) * 0.08;
+      currentRotY += (targetRotY - currentRotY) * 0.08;
+
+      holo.style.transform = `perspective(1000px) rotateX(${currentRotX}deg) rotateY(${currentRotY}deg)`;
+
+      if (isHovering || Math.abs(targetRotX - currentRotX) > 0.02 || Math.abs(targetRotY - currentRotY) > 0.02) {
+        raf = requestAnimationFrame(renderHolo);
+      } else {
+        raf = null;
+      }
+    }
+
+    stage.addEventListener('mousemove', (e) => {
+      const rect = stage.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+
+      targetRotX = -(y / (rect.height / 2)) * 14;
+      targetRotY =  (x / (rect.width / 2)) * 16;
+
+      if (!raf) raf = requestAnimationFrame(renderHolo);
+    });
+
+    stage.addEventListener('mouseenter', () => {
+      isHovering = true;
+      if (!raf) raf = requestAnimationFrame(renderHolo);
+    });
+
+    stage.addEventListener('mouseleave', () => {
+      isHovering = false;
+      targetRotX = 0;
+      targetRotY = 0;
+      if (!raf) raf = requestAnimationFrame(renderHolo);
+    });
+  })();
+  </script>
+
+  <!-- ── REDLINE-STYLE 3D HARDENED PERIMETER & SCANNING VISUALIZATION CONTROLLER ── -->
+  <script>
+  (function initAttackSurfaceRadar() {
+    const stage       = document.getElementById('as-wheel-stage');
+    const wheel3D     = document.getElementById('as-wheel-3d');
+    const svgSpokes   = document.getElementById('as-spokes-svg');
+    const nodesWrap   = document.getElementById('as-nodes-container');
+    const tooltip     = document.getElementById('as-node-tooltip');
+    const ttTitle     = document.getElementById('as-tt-title');
+    const ttDesc      = document.getElementById('as-tt-desc');
+    const ttStatus    = document.getElementById('as-tt-status');
+    const cards       = document.querySelectorAll('.as-feature-card');
+    const centerNode  = document.getElementById('as-center-node');
+    const statExploit = document.getElementById('as-stat-exploitable');
+    const statHardened = document.getElementById('as-stat-hardened');
+    const sweepBeam   = document.getElementById('as-radar-sweep');
+    const bottomPill  = document.getElementById('as-bottom-pill');
+    const pillText    = document.getElementById('as-pill-text');
+    const pillDot     = document.getElementById('as-pill-dot');
+    const statusBadge = document.getElementById('as-live-status-badge');
+    const statusBadgeText = document.getElementById('as-status-badge-text');
+    const statusPingDot = document.getElementById('as-status-ping-dot');
+    const networkPulse = document.getElementById('as-network-pulse');
+    const replayBtn   = document.getElementById('as-replay-btn');
+    const tabRadar    = document.getElementById('tab-btn-radar');
+    const tabMethodology = document.getElementById('tab-btn-methodology');
+    const cardsPanel  = document.getElementById('as-cards-panel');
+    const methodPanel = document.getElementById('as-methodology-panel');
+    const readMethodBtn = document.getElementById('as-read-methodology-btn');
+
+    if (!wheel3D || !svgSpokes || !nodesWrap) return;
+
+    /* Exactly 12 outer service nodes as specified in the reference task */
+    const PERIMETER_SERVICES = [
+      { id: 'SSL',  label: 'SSL',  name: 'SSL / TLS 1.3 Layer', desc: 'Strict Transport Security (HSTS) Enforced', port: '443' },
+      { id: 'VPN',  label: 'VPN',  name: 'Encrypted VPN Gateway', desc: 'WireGuard Tunnel & ChaCha20-Poly1305', port: '51820' },
+      { id: 'API',  label: 'API',  name: 'Aegis Threat API', desc: 'Heuristic Rate Limiting & JWT Auth Lock', port: '8443' },
+      { id: 'SSH',  label: 'SSH',  name: 'Secure Shell Gateway', desc: 'MFA Bastion & Public Key Strict Mode', port: '22' },
+      { id: 'SQL',  label: 'SQL',  name: 'Database Cluster (SQL)', desc: 'Encrypted at Rest & Parameterized Query Shield', port: '5432' },
+      { id: 'MAIL', label: 'MAIL', name: 'Secure Mail Exchange', desc: 'DKIM, SPF, DMARC & Heuristic Phish Quarantine', port: '25' },
+      { id: 'RDP',  label: 'RDP',  name: 'Remote Desktop Protocol', desc: 'Tunnel-isolated with Zero Public Port Exposure', port: '3389' },
+      { id: 'DNS',  label: 'DNS',  name: 'DNS Resolution Node', desc: 'DNSSEC Validation & DNS-over-HTTPS Shield', port: '53' },
+      { id: 'CDN',  label: 'CDN',  name: 'Edge Anycast CDN', desc: 'Distributed Anti-DDoS & WAF Layer 7 Inspection', port: 'Anycast' },
+      { id: 'CI',   label: 'CI',   name: 'CI/CD Pipeline Gate', desc: 'Signed Artifact Verification & Secret Scrubbing', port: 'Internal' },
+      { id: 'IoT',  label: 'IoT',  name: 'Connected IoT Mesh', desc: 'Micro-segmented VLAN with Behavioral Isolation', port: '8883' },
+      { id: 'WEB',  label: 'WEB',  name: 'Web Application Shell', desc: 'CSP Level 3 & Chromium Sandbox Isolation', port: '80' }
+    ];
+
+    const CENTER_X = 185;
+    const CENTER_Y = 185;
+    const RADIUS   = 145;
+
+    // Node & Spoke references
+    const nodeItems = [];
+    let isScanRunning = false;
+    let scanTimelineTimer = null;
+    let hasPlayedOnce = false;
+
+    // Build the 12 Radial Nodes and SVG Spoke Lines
+    let spokesHtml = '';
+    nodesWrap.innerHTML = '';
+
+    PERIMETER_SERVICES.forEach((svc, index) => {
+      const angleDeg = (index * 360 / 12) - 90; // Start at 12 o'clock (SSL)
+      const angleRad = angleDeg * (Math.PI / 180);
+
+      const nodeX = Math.round((CENTER_X + Math.cos(angleRad) * RADIUS) * 10) / 10;
+      const nodeY = Math.round((CENTER_Y + Math.sin(angleRad) * RADIUS) * 10) / 10;
+
+      // Spoke Line & Traveling Pulse in SVG
+      spokesHtml += `
+        <line x1="${CENTER_X}" y1="${CENTER_Y}" x2="${nodeX}" y2="${nodeY}" 
+              stroke="#d91428" stroke-width="1.4" stroke-opacity="0.65" id="spoke-line-${index}" class="as-spoke-line">
+        </line>
+        <circle id="spoke-pulse-${index}" r="3" fill="#ff3344" opacity="0" cx="${CENTER_X}" cy="${CENTER_Y}">
+        </circle>
+      `;
+
+      // HTML Service Node
+      const nodeEl = document.createElement('div');
+      nodeEl.className = 'as-node-item';
+      nodeEl.id = `as-node-${svc.id}`;
+      nodeEl.style.left = `${nodeX}px`;
+      nodeEl.style.top  = `${nodeY}px`;
+      nodeEl.innerHTML = `
+        <span>${svc.label}</span>
+        <div class="as-node-check" id="as-node-check-${index}">!</div>
+      `;
+
+      // Hover Tooltip Events
+      nodeEl.addEventListener('mouseenter', () => {
+        const isSecured = nodeEl.classList.contains('secured');
+        const spoke = document.getElementById(`spoke-line-${index}`);
+        if (spoke) {
+          spoke.setAttribute('stroke-width', '2.5');
+          spoke.setAttribute('stroke-opacity', '1');
+        }
+
+        if (tooltip && ttTitle && ttDesc && ttStatus) {
+          ttTitle.textContent = `${svc.label} — ${svc.name}`;
+          ttDesc.textContent = `${svc.desc} (Port: ${svc.port})`;
+          ttStatus.textContent = isSecured ? '● SECURED (0 EXPLOITS)' : '▲ VULNERABLE INGRESS VECTOR';
+          ttStatus.style.color = isSecured ? '#048a57' : '#d91428';
+          
+          tooltip.style.left = `${nodeX}px`;
+          tooltip.style.top  = `${nodeY}px`;
+          tooltip.classList.add('visible');
+        }
+      });
+
+      nodeEl.addEventListener('mouseleave', () => {
+        const spoke = document.getElementById(`spoke-line-${index}`);
+        if (spoke) {
+          spoke.setAttribute('stroke-width', '1.4');
+          spoke.setAttribute('stroke-opacity', '0.65');
+        }
+        if (tooltip) tooltip.classList.remove('visible');
+      });
+
+      nodesWrap.appendChild(nodeEl);
+      nodeItems.push({
+        el: nodeEl,
+        badge: nodeEl.querySelector('.as-node-check'),
+        x: nodeX,
+        y: nodeY,
+        lineId: `spoke-line-${index}`,
+        pulseId: `spoke-pulse-${index}`,
+        svc: svc
+      });
+    });
+
+    svgSpokes.innerHTML = spokesHtml;
+
+    /* ─── RESET TO PHASE 1 (Initial Scan: 12 Vulnerable Red State) ─── */
+    function resetToPhase1() {
+      if (scanTimelineTimer) clearTimeout(scanTimelineTimer);
+      isScanRunning = false;
+
+      // Stats: EXPLOITABLE 12 (Red), SERVICES HARDENED 0/12
+      statExploit.textContent = '12';
+      statExploit.className = 'as-stat-num exploitable danger';
+      
+      statHardened.textContent = '0/12';
+      statHardened.className = 'as-stat-num hardened';
+
+      // Center node: Red glow
+      centerNode.className = 'as-center-node';
+      sweepBeam.className = 'as-radar-sweep';
+
+      // Bottom pill: Red vulnerable
+      bottomPill.className = 'as-bottom-pill';
+      pillText.textContent = '12 VULNERABLE TARGETS DETECTED';
+      pillDot.style.background = '#d91428';
+      pillDot.style.boxShadow = '0 0 8px #d91428';
+
+      // Live status badge
+      statusBadge.className = 'as-status-badge scanning';
+      statusBadgeText.textContent = '12 VULNERABLE TARGETS';
+      statusPingDot.style.background = '#d91428';
+      statusPingDot.style.boxShadow = '0 0 8px #d91428';
+
+      // Reset all 12 nodes and spokes to red
+      nodeItems.forEach((item) => {
+        item.el.className = 'as-node-item';
+        item.badge.textContent = '!';
+        const line = document.getElementById(item.lineId);
+        if (line) {
+          line.setAttribute('stroke', '#d91428');
+          line.setAttribute('stroke-opacity', '0.65');
+        }
+        const pulse = document.getElementById(item.pulseId);
+        if (pulse) pulse.setAttribute('opacity', '0');
+      });
+
+      // Show cards panel, hide methodology panel
+      cardsPanel.classList.remove('hidden');
+      methodPanel.classList.remove('active');
+      tabRadar.classList.add('active');
+      tabMethodology.classList.remove('active');
+    }
+
+    /* ─── PHASE 2 & 3: PROGRESSIVE SCANNING & FULL SECURITY SEQUENCE ─── */
+    function executeProgressiveScan() {
+      if (isScanRunning) return;
+      isScanRunning = true;
+
+      // Check reduced motion preference
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        completeAllImmediate();
+        return;
+      }
+
+      resetToPhase1();
+
+      // Brief initial hold (Phase 1)
+      scanTimelineTimer = setTimeout(() => {
+        statusBadgeText.textContent = 'REMEDIATING PERIMETER...';
+        pillText.textContent = 'REMEDIATING EXPOSED SERVICES...';
+
+        let securedCount = 0;
+        const totalNodes = nodeItems.length;
+        const stepDelay = 420; // Time between each service remediation
+
+        function secureNextNode(idx) {
+          if (idx >= totalNodes) {
+            // PHASE 3 — Fully Secured Network
+            onScanComplete();
+            return;
+          }
+
+          const item = nodeItems[idx];
+          
+          // 1. Fire scanning pulse along radial connection line
+          const pulse = document.getElementById(item.pulseId);
+          if (pulse) {
+            pulse.setAttribute('fill', '#048a57');
+            pulse.setAttribute('opacity', '1');
+            pulse.setAttribute('cx', CENTER_X);
+            pulse.setAttribute('cy', CENTER_Y);
+
+            // Animate pulse traveling from center to node
+            const startTime = performance.now();
+            const pulseDur = 260; // ms
+
+            function movePulse(now) {
+              const progress = Math.min((now - startTime) / pulseDur, 1);
+              const curX = CENTER_X + (item.x - CENTER_X) * progress;
+              const curY = CENTER_Y + (item.y - CENTER_Y) * progress;
+              pulse.setAttribute('cx', curX);
+              pulse.setAttribute('cy', curY);
+
+              if (progress < 1) {
+                requestAnimationFrame(movePulse);
+              } else {
+                pulse.setAttribute('opacity', '0');
+              }
+            }
+            requestAnimationFrame(movePulse);
+          }
+
+          // 2. Node flash during scan
+          item.el.classList.add('scanning');
+
+          setTimeout(() => {
+            // 3. Node transitions from red to green
+            item.el.classList.remove('scanning');
+            item.el.classList.add('secured');
+            item.badge.textContent = '✓';
+
+            // Spoke line turns green
+            const line = document.getElementById(item.lineId);
+            if (line) {
+              line.setAttribute('stroke', '#048a57');
+              line.setAttribute('stroke-opacity', '0.65');
+            }
+
+            // 4. Update counters synchronously
+            securedCount++;
+            const remainingExploitable = totalNodes - securedCount;
+            
+            statExploit.textContent = remainingExploitable;
+            if (remainingExploitable === 0) {
+              statExploit.className = 'as-stat-num exploitable secured';
+            }
+
+            statHardened.textContent = `${securedCount}/12`;
+            if (securedCount === totalNodes) {
+              statHardened.className = 'as-stat-num hardened secured';
+            }
+
+            statusBadgeText.textContent = `HARDENING: ${securedCount}/12 SECURED`;
+
+            // Stream live log to terminal console
+            const termOut = document.getElementById('terminal-output');
+            if (termOut && termOut.children.length < 24) {
+              const logSpan = document.createElement('span');
+              logSpan.className = 'terminal-line output';
+              logSpan.innerHTML = `[HARDEN] ${item.svc.label} (${item.svc.name}) <span class="highlight">0 exploits</span> — verified locked.`;
+              termOut.appendChild(logSpan);
+              termOut.scrollTop = termOut.scrollHeight;
+            }
+
+            // Next node in sequence
+            scanTimelineTimer = setTimeout(() => {
+              secureNextNode(idx + 1);
+            }, stepDelay);
+
+          }, 180);
+        }
+
+        // Start progressive chain
+        secureNextNode(0);
+
+      }, 1000);
+    }
+
+    /* ─── PHASE 3 & 4: COMPLETION & METHODOLOGY TRANSITION ─── */
+    function onScanComplete() {
+      // 1. Center node glow transitions from red to green
+      centerNode.className = 'as-center-node secured';
+      sweepBeam.className = 'as-radar-sweep secured';
+
+      // 2. Counters final state
+      statExploit.textContent = '0';
+      statExploit.className = 'as-stat-num exploitable secured';
+      statHardened.textContent = '12/12';
+      statHardened.className = 'as-stat-num hardened secured';
+
+      // 3. Bottom status pill: Green "NO KNOWN WAY IN"
+      bottomPill.className = 'as-bottom-pill secured';
+      pillText.textContent = 'NO KNOWN WAY IN';
+      pillDot.style.background = '#048a57';
+      pillDot.style.boxShadow = '0 0 8px #048a57';
+
+      // 4. Status tracker badge
+      statusBadge.className = 'as-status-badge secured';
+      statusBadgeText.textContent = 'PERIMETER FULLY HARDENED';
+      statusPingDot.style.background = '#048a57';
+      statusPingDot.style.boxShadow = '0 0 8px #048a57';
+
+      // 5. Trigger final green pulse ring expansion around network
+      if (networkPulse) {
+        networkPulse.classList.remove('fire');
+        void networkPulse.offsetWidth; // reflow
+        networkPulse.classList.add('fire');
+      }
+
+      isScanRunning = false;
+      hasPlayedOnce = true;
+
+      // 6. PHASE 4: Smooth transition to the Methodology Panel after brief hold
+      scanTimelineTimer = setTimeout(() => {
+        showMethodologyPanel();
+      }, 2600);
+    }
+
+    function completeAllImmediate() {
+      nodeItems.forEach((item, idx) => {
+        item.el.className = 'as-node-item secured';
+        item.badge.textContent = '✓';
+        const line = document.getElementById(item.lineId);
+        if (line) line.setAttribute('stroke', '#048a57');
+      });
+      onScanComplete();
+    }
+
+    /* ─── VIEW TOGGLES (Cards vs Methodology Panel) ─── */
+    function showMethodologyPanel() {
+      cardsPanel.classList.add('hidden');
+      methodPanel.classList.add('active');
+      tabRadar.classList.remove('active');
+      tabMethodology.classList.add('active');
+    }
+
+    function showRadarCards() {
+      methodPanel.classList.remove('active');
+      cardsPanel.classList.remove('hidden');
+      tabMethodology.classList.remove('active');
+      tabRadar.classList.add('active');
+    }
+
+    // Tab buttons click listeners
+    if (tabRadar) tabRadar.addEventListener('click', showRadarCards);
+    if (tabMethodology) tabMethodology.addEventListener('click', showMethodologyPanel);
+
+    // Replay button click listener
+    if (replayBtn) {
+      replayBtn.addEventListener('click', () => {
+        executeProgressiveScan();
+      });
+    }
+
+    // "Read the methodology →" button: smooth scroll to detailed workflow section
+    if (readMethodBtn) {
+      readMethodBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.getElementById('methodology-section');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    /* ─── 3D MOUSE PARALLAX ON WHEEL STAGE ─── */
+    let targetX = 0, targetY = 0;
+    let currX = 0, currY = 0;
+    let isHoveringRadar = false;
+    let wheelRaf = null;
+
+    function renderWheel3D() {
+      currX += (targetX - currX) * 0.1;
+      currY += (targetY - currY) * 0.1;
+
+      wheel3D.style.transform = `perspective(1000px) rotateX(${currX}deg) rotateY(${currY}deg)`;
+
+      if (isHoveringRadar || Math.abs(targetX - currX) > 0.02 || Math.abs(targetY - currY) > 0.02) {
+        wheelRaf = requestAnimationFrame(renderWheel3D);
+      } else {
+        wheelRaf = null;
+      }
+    }
+
+    const radarPanel = document.getElementById('as-radar-panel');
+    if (radarPanel) {
+      radarPanel.addEventListener('mousemove', (e) => {
+        const rect = radarPanel.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        targetX = -(y / (rect.height / 2)) * 12;
+        targetY =  (x / (rect.width / 2)) * 14;
+
+        if (!wheelRaf) wheelRaf = requestAnimationFrame(renderWheel3D);
+      });
+
+      radarPanel.addEventListener('mouseenter', () => {
+        isHoveringRadar = true;
+        if (!wheelRaf) wheelRaf = requestAnimationFrame(renderWheel3D);
+      });
+
+      radarPanel.addEventListener('mouseleave', () => {
+        isHoveringRadar = false;
+        targetX = 0;
+        targetY = 0;
+        if (!wheelRaf) wheelRaf = requestAnimationFrame(renderWheel3D);
+      });
+    }
+
+    // Interactive capability cards click listeners
+    cards.forEach((card, tabIdx) => {
+      card.addEventListener('click', () => {
+        cards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+
+        if (tabIdx === 0) {
+          // Highlight perimeter nodes
+          nodeItems.forEach((item, i) => {
+            setTimeout(() => {
+              item.el.classList.add('scanning');
+              setTimeout(() => item.el.classList.remove('scanning'), 400);
+            }, i * 50);
+          });
+        } else if (tabIdx === 1) {
+          // Radar speedup
+          if (sweepBeam) {
+            sweepBeam.style.animationDuration = '1.8s';
+            setTimeout(() => { sweepBeam.style.animationDuration = '5s'; }, 3600);
+          }
+        } else if (tabIdx === 2) {
+          // Pulse center node
+          centerNode.style.boxShadow = '0 0 50px rgba(188,19,254,1), 0 0 80px rgba(0,245,155,0.8)';
+          setTimeout(() => { centerNode.style.boxShadow = ''; }, 1200);
+        } else if (tabIdx === 3) {
+          // Trigger scan replay
+          executeProgressiveScan();
+        }
+      });
+    });
+
+    /* ─── INTERSECTION OBSERVER TRIGGER ─── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !hasPlayedOnce) {
+          executeProgressiveScan();
+        }
+      });
+    }, { threshold: 0.35 });
+
+    const sectionEl = document.getElementById('attack-surface-section');
+    if (sectionEl) observer.observe(sectionEl);
+
+    // Initial state setup
+    resetToPhase1();
+  })();
+  </script>
+
+  <!-- ── 3D CARD TILT FOR ALL STANDARD CARDS ── -->
+  <script>
+  (function initCardTilt3D() {
+    const cards = document.querySelectorAll('.pricing-card, .as-feature-card');
+    
+    cards.forEach(card => {
+      let raf = null;
+      let rotX = 0, rotY = 0;
+      let tRotX = 0, tRotY = 0;
+
+      function update() {
+        rotX += (tRotX - rotX) * 0.12;
+        rotY += (tRotY - rotY) * 0.12;
+
+        card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+
+        if (Math.abs(tRotX - rotX) > 0.02 || Math.abs(tRotY - rotY) > 0.02) {
+          raf = requestAnimationFrame(update);
+        } else {
+          raf = null;
+        }
+      }
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        tRotX = -(y / (rect.height / 2)) * 6;
+        tRotY =  (x / (rect.width / 2)) * 7;
+
+        if (!raf) raf = requestAnimationFrame(update);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        tRotX = 0;
+        tRotY = 0;
+        card.style.transform = '';
+        if (raf) cancelAnimationFrame(raf);
+        raf = null;
+      });
+    });
+  })();
   </script>
 
   <!-- ── TiltedCard (vanilla JS port of React Bits) ── -->
@@ -2432,161 +4466,6 @@
     })();
   </script>
 
-  <!-- ── ScrollStack (vanilla JS + Lenis port from React Bits) ── -->
-  <script>
-    (function initScrollStack() {
-      const scroller = document.querySelector('.scroll-stack-scroller');
-      if (!scroller) return;
-
-      const cards = Array.from(scroller.querySelectorAll('.scroll-stack-card'));
-      const endElement = scroller.querySelector('.scroll-stack-end');
-
-      const itemDistance = 80;
-      const itemScale = 0.03;
-      const itemStackDistance = 30;
-      const stackPosition = '20%';
-      const scaleEndPosition = '10%';
-      const baseScale = 0.85;
-      const rotationAmount = 0;
-      const blurAmount = 8;
-
-      // Cache transforms
-      const lastTransforms = new Map();
-      let isUpdating = false;
-
-      function parsePercentage(value, containerHeight) {
-        if (typeof value === 'string' && value.includes('%')) {
-          return (parseFloat(value) / 100) * containerHeight;
-        }
-        return parseFloat(value);
-      }
-
-      function calculateProgress(scrollTop, start, end) {
-        if (scrollTop < start) return 0;
-        if (scrollTop > end) return 1;
-        return (scrollTop - start) / (end - start);
-      }
-
-      function updateCardTransforms() {
-        if (!cards.length || isUpdating) return;
-        isUpdating = true;
-
-        const scrollTop = scroller.scrollTop;
-        const containerHeight = scroller.clientHeight;
-
-        const stackPositionPx = parsePercentage(stackPosition, containerHeight);
-        const scaleEndPositionPx = parsePercentage(scaleEndPosition, containerHeight);
-        const endElementTop = endElement ? endElement.offsetTop : 0;
-
-        cards.forEach((card, i) => {
-          const cardTop = card.offsetTop;
-          const triggerStart = cardTop - stackPositionPx - itemStackDistance * i;
-          const triggerEnd = cardTop - scaleEndPositionPx;
-          const pinStart = cardTop - stackPositionPx - itemStackDistance * i;
-          const pinEnd = endElementTop - containerHeight / 2;
-
-          const scaleProgress = calculateProgress(scrollTop, triggerStart, triggerEnd);
-          const targetScale = baseScale + i * itemScale;
-          const scale = 1 - scaleProgress * (1 - targetScale);
-          const rotation = rotationAmount ? i * rotationAmount * scaleProgress : 0;
-
-          let blur = 0;
-          let opacity = 1.0;
-          let topCardIndex = 0;
-
-          for (let j = 0; j < cards.length; j++) {
-            const jCardTop = cards[j].offsetTop;
-            const jTriggerStart = jCardTop - stackPositionPx - itemStackDistance * j;
-            if (scrollTop >= jTriggerStart) {
-              topCardIndex = j;
-            }
-          }
-
-          if (i < topCardIndex) {
-            const depthInStack = topCardIndex - i;
-            blur = Math.max(0, depthInStack * blurAmount);
-            opacity = Math.max(0, 1.0 - depthInStack * 0.75); // rapid fade out
-          }
-
-          let translateY = 0;
-          const isPinned = scrollTop >= pinStart && scrollTop <= pinEnd;
-
-          if (isPinned) {
-            translateY = scrollTop - cardTop + stackPositionPx + itemStackDistance * i;
-          } else if (scrollTop > pinEnd) {
-            translateY = pinEnd - cardTop + stackPositionPx + itemStackDistance * i;
-          }
-
-          const newTransform = {
-            translateY: Math.round(translateY * 100) / 100,
-            scale: Math.round(scale * 1000) / 1000,
-            rotation: Math.round(rotation * 100) / 100,
-            blur: Math.round(blur * 100) / 100,
-            opacity: Math.round(opacity * 100) / 100
-          };
-
-          const lastTransform = lastTransforms.get(i);
-          const hasChanged =
-            !lastTransform ||
-            Math.abs(lastTransform.translateY - newTransform.translateY) > 0.1 ||
-            Math.abs(lastTransform.scale - newTransform.scale) > 0.001 ||
-            Math.abs(lastTransform.rotation - newTransform.rotation) > 0.1 ||
-            Math.abs(lastTransform.blur - newTransform.blur) > 0.1 ||
-            Math.abs(lastTransform.opacity - newTransform.opacity) > 0.05;
-
-          if (hasChanged) {
-            const transform = `translate3d(0, ${newTransform.translateY}px, 0) scale(${newTransform.scale}) rotate(${newTransform.rotation}deg)`;
-            const filter = newTransform.blur > 0 ? `blur(${newTransform.blur}px)` : '';
-
-            card.style.transform = transform;
-            card.style.filter = filter;
-            card.style.opacity = newTransform.opacity;
-
-            lastTransforms.set(i, newTransform);
-          }
-        });
-
-        isUpdating = false;
-      }
-
-      // Set initial card styles
-      cards.forEach((card, i) => {
-        if (i < cards.length - 1) {
-          card.style.marginBottom = `${itemDistance}px`;
-        }
-        card.style.willChange = 'transform, filter';
-        card.style.transformOrigin = 'top center';
-        card.style.backfaceVisibility = 'hidden';
-        card.style.transform = 'translateZ(0)';
-        card.style.webkitTransform = 'translateZ(0)';
-      });
-
-      // Initialize Lenis for smooth scroll inside the scroller container
-      const lenis = new Lenis({
-        wrapper: scroller,
-        content: scroller.querySelector('.scroll-stack-inner'),
-        duration: 1.2,
-        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        touchMultiplier: 2,
-        infinite: false,
-        lerp: 0.1,
-        syncTouch: true,
-        syncTouchLerp: 0.075
-      });
-
-      lenis.on('scroll', updateCardTransforms);
-
-      function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-
-      // Initial position trigger
-      updateCardTransforms();
-    })();
-  </script>
   <!-- User Helping Chatbot Widget -->
   <button id="chatbot-trigger" class="chatbot-trigger" aria-label="Open Aegis AI assistant">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -2608,7 +4487,7 @@
       </div>
       <div class="chat-suggested">
         <button class="suggested-tag" onclick="sendSuggested('Run threat scan')">Run threat scan</button>
-        <button class="suggested-tag" onclick="sendSuggested('Check parental limits')">Check parental limits</button>
+        <button class="suggested-tag" onclick="sendSuggested('Audit attack surface')">Audit attack surface</button>
         <button class="suggested-tag" onclick="sendSuggested('Enable network VPN')">Enable network VPN</button>
       </div>
     </div>
@@ -2664,7 +4543,7 @@
           newSuggested.className = 'chat-suggested';
           newSuggested.innerHTML = `
             <button class="suggested-tag" onclick="sendSuggested('Run threat scan')">Run threat scan</button>
-            <button class="suggested-tag" onclick="sendSuggested('Check parental limits')">Check parental limits</button>
+            <button class="suggested-tag" onclick="sendSuggested('Audit attack surface')">Audit attack surface</button>
             <button class="suggested-tag" onclick="sendSuggested('Enable network VPN')">Enable network VPN</button>
           `;
           body.appendChild(newSuggested);
@@ -2704,7 +4583,7 @@
               }],
               systemInstruction: {
                 parts: [{
-                  text: "You are Aegis, a premium, friendly AI helper chat bot for Aepttas Shield (an advanced endpoint protection and threat telemetry application). Keep your responses conversational, concise (max 3 sentences), and security-oriented. Recommend the app's features (Malware Scan, Secure Vault, Parental Shield, VPN) when relevant."
+                  text: "You are Aegis, a premium, friendly AI helper chat bot for Aepttas Shield (an advanced endpoint protection and threat telemetry application). Keep your responses conversational, concise (max 3 sentences), and security-oriented. Recommend the app's features (Malware Scan, Secure Vault, Perimeter Hardening, VPN) when relevant."
                 }]
               }
             })
@@ -2732,8 +4611,8 @@
 
           if (textLower.includes('scan')) {
             botReply = "🛡️ Scanning local directory & network interfaces... [OK] 0 vulnerabilities detected. System status: Secured.";
-          } else if (textLower.includes('parental') || textLower.includes('limit')) {
-            botReply = "⏳ Parental limits checklist: Profile 'Kids-Shield' active. Daily screen time: 3.5h remaining. Remote access locked.";
+          } else if (textLower.includes('audit') || textLower.includes('surface')) {
+            botReply = "🛡️ Perimeter Hardening Audit: All 12 perimeter services hardened. Zero exploitable vectors detected. Status: NO KNOWN WAY IN.";
           } else if (textLower.includes('vpn') || textLower.includes('network')) {
             botReply = "🔒 Establishing encrypted VPN tunnel to regional sentinel servers... Connected. IP obfuscated successfully.";
           } else if (textLower.includes('hello') || textLower.includes('hi')) {
@@ -2767,6 +4646,8 @@
       };
     })();
   </script>
+  <script src="js/shield-xdr-data.js"></script>
+  <script src="js/enterprise-ui.js"></script>
 
 </body>
 </html>

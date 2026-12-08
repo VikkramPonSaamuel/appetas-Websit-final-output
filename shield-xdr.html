@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aepttas Shield XDR — AI-Powered Mobile Security Suite | AEPTTAS Technologies</title>
+  <meta name="description" content="Explore Aepttas Shield XDR: a unified mobile security platform featuring Malware Analysis, Vulnerability Detection, Caller Intelligence, Geo Tracking, Parental Control, Child Safety Mode, Security Dashboard, and Authentication." />
+  <meta property="og:title" content="Aepttas Shield XDR — Unified Mobile Security & Digital Protection Platform" />
+  <meta property="og:description" content="Discover all eight security modules, React Native + FastAPI + PostgreSQL architecture, and technology stack of Aepttas Shield XDR by AEPTTAS Technologies." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="aepttas-shield.png" />
+  <link rel="icon" type="image/png" href="aepttas-shield.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/enterprise.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Geist', sans-serif;
+      background: #ffffff;
+      color: var(--on-surface);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ─── NAV (Matches index.html) ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 44px;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .nav-brand-img { height: 48px; width: auto; object-fit: contain; display: block; }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      align-items: center;
+    }
+    .nav-item { position: relative; }
+    .nav-link {
+      font-family: 'Geist', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #38344d;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active { color: #0f0d1e; background: rgba(142, 14, 208, 0.08); }
+    .nav-link.active { color: #8e0ed0; font-weight: 600; }
+    .nav-caret { width: 12px; height: 12px; transition: transform 0.2s; opacity: 0.7; }
+    .nav-item:hover .nav-caret { transform: rotate(180deg); opacity: 1; }
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      min-width: 240px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 200;
+    }
+    .nav-item:hover .nav-dropdown { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .nav-dropdown-item {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 9px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .nav-dropdown-item:hover { background: rgba(142, 14, 208, 0.07); }
+    .nav-dd-title { font-size: 13.5px; font-weight: 600; color: #0f0d1e; margin-bottom: 2px; }
+    .nav-dd-desc { font-size: 12px; color: #696480; line-height: 1.4; }
+    .nav-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .nav-login {
+      font-size: 13.5px; font-weight: 600; color: #38344d; background: none; border: none;
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; text-decoration: none;
+    }
+    .nav-login:hover { background: rgba(0, 0, 0, 0.05); color: #0f0d1e; }
+    .nav-btn {
+      font-size: 13.5px; font-weight: 600; color: #fff;
+      background: linear-gradient(135deg, #8e0ed0, #5d00ff);
+      border: none; border-radius: 9px; padding: 9px 18px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+      box-shadow: 0 4px 16px rgba(142, 14, 208, 0.25);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 40px 48px;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      background: #ffffff;
+    }
+    .footer-brand-img { height: 42px; width: auto; margin-bottom: 14px; display: inline-block; }
+    footer span { color: var(--primary); }
+
+    /* ─── CHATBOT WIDGET ─── */
+    .chatbot-trigger {
+      position: fixed; bottom: 28px; right: 28px; z-index: 300;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: linear-gradient(135deg, #bc13fe, #5d00ff);
+      border: none; cursor: pointer; display: grid; place-items: center;
+      box-shadow: 0 8px 28px rgba(142, 14, 208, 0.35);
+    }
+    .chatbot-window {
+      position: fixed; bottom: 100px; right: 28px; z-index: 300;
+      width: 360px; max-width: calc(100vw - 32px);
+      background: #ffffff; border: 1px solid var(--outline-variant);
+      border-radius: 20px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .chatbot-window.open { display: flex; }
+    .chatbot-header {
+      background: linear-gradient(135deg, #0d0b1f, #211942);
+      color: #fff; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .chatbot-header-left { display: flex; align-items: center; gap: 10px; }
+    .chatbot-avatar { width: 32px; height: 32px; border-radius: 50%; background: rgba(188,19,254,0.2); display: grid; place-items: center; }
+    .chatbot-title { font-size: 14px; font-weight: 700; }
+    .chatbot-status { font-size: 11px; color: #ebb2ff; display: flex; align-items: center; gap: 6px; }
+    .chatbot-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+    .chatbot-close-btn { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+    .chatbot-body { height: 280px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #f8f9fd; }
+    .chat-msg { max-width: 85%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.5; }
+    .chat-msg.bot { align-self: flex-start; background: #ffffff; border: 1px solid var(--outline-variant); color: var(--on-surface); }
+    .chat-msg.user { align-self: flex-end; background: linear-gradient(135deg, #8e0ed0, #5d00ff); color: #ffffff; }
+    .chatbot-footer { padding: 12px; border-top: 1px solid var(--outline-variant); background: #fff; }
+    .chatbot-input-wrap { display: flex; gap: 8px; }
+    .chatbot-input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--outline-variant); font-size: 13.5px; outline: none; }
+    .chatbot-send-btn { width: 40px; height: 40px; border-radius: 10px; background: #8e0ed0; color: #fff; border: none; cursor: pointer; display: grid; place-items: center; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a class="nav-logo" href="index.html" title="AEPTTAS Technologies">
+      <img src="aepttas-logo.png" alt="AEPTTAS Technologies Logo" class="nav-brand-img">
+    </a>
+
+    <ul class="nav-links">
+      <li class="nav-item">
+        <a href="index.html" class="nav-link">Home</a>
+      </li>
+      <li class="nav-item">
+        <a href="index.html#about-section" class="nav-link">Company</a>
+      </li>
+      <li class="nav-item">
+        <a href="index.html#solutions-section" class="nav-link">Solutions</a>
+      </li>
+      <li class="nav-item">
+        <a href="shield-xdr.html" class="nav-link active">
+          Shield XDR
+          <svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="nav-dropdown">
+          <a href="#modules-explorer" class="nav-dropdown-item">
+            <div class="nav-dd-title">8 Security Modules</div>
+            <div class="nav-dd-desc">Authentication, Malware, CVE, Caller, Geo &amp; Child Safety</div>
+          </a>
+          <a href="#architecture" class="nav-dropdown-item">
+            <div class="nav-dd-title">Product Architecture</div>
+            <div class="nav-dd-desc">React Native, FastAPI, PostgreSQL &amp; Cloud Config</div>
+          </a>
+          <a href="#tech-stack" class="nav-dropdown-item">
+            <div class="nav-dd-title">Technology Stack</div>
+            <div class="nav-dd-desc">Verified mobile, backend, database &amp; deployment tools</div>
+          </a>
+          <a href="#ui-showcase" class="nav-dropdown-item">
+            <div class="nav-dd-title">Product UI Showcase</div>
+            <div class="nav-dd-desc">Interactive screen mockups across all 8 modules</div>
+          </a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#contact-section" class="nav-link">Contact</a>
+      </li>
+    </ul>
+
+    <div class="nav-right">
+      <a class="nav-login" href="index.html">Back to Home</a>
+      <a class="nav-btn" href="#contact-section">
+        Contact Our Team
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M3 7h8M7.5 4l3 3-3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <button class="nav-mobile-toggle" id="nav-mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="index.html#about-section" class="mobile-nav-link">About AEPTTAS Technologies</a>
+    <a href="index.html#solutions-section" class="mobile-nav-link">Our Technology Solutions</a>
+    <a href="shield-xdr.html" class="mobile-nav-link">Aepttas Shield XDR</a>
+    <div class="mobile-nav-sub">
+      <a href="#modules-explorer">8 Security Modules</a>
+      <a href="#architecture">Product Architecture</a>
+      <a href="#tech-stack">Technology Stack</a>
+      <a href="#security-capabilities">Security Capabilities</a>
+      <a href="#ui-showcase">Product UI Showcase</a>
+    </div>
+    <a href="#contact-section" class="mobile-nav-link">Contact Us</a>
+    <div class="mobile-drawer-cta">
+      <a href="#contact-section" class="ent-btn-primary">Contact Our Team</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- 3A. PRODUCT HERO -->
+    <section class="xdr-hero">
+      <div class="xdr-hero-inner">
+        <div>
+          <div class="xdr-hero-badge">
+            <span class="xdr-cap-dot"></span>
+            FLAGSHIP CYBERSECURITY SUITE
+          </div>
+          <h1>Aepttas Shield XDR</h1>
+          <p class="xdr-hero-subtitle">Your Unified Mobile Security and Digital Protection Platform.</p>
+          <p class="xdr-hero-desc">
+            Designed to bring mobile security, application risk assessment, caller intelligence,
+            location-related insights, and parental safety capabilities into one integrated application.
+          </p>
+          <div class="xdr-hero-actions">
+            <a href="#modules-explorer" class="ent-btn-primary">Explore 8 Security Modules</a>
+            <a href="#architecture" class="ent-btn-secondary">View Technical Architecture</a>
+          </div>
+        </div>
+
+        <div class="xdr-visual-stage">
+          <div class="xdr-phone-frame">
+            <div class="xdr-phone-notch"></div>
+            <div class="xdr-phone-screen">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <span style="font-family:'Space Mono',monospace; font-size:10.5px; color:#ebb2ff;">SHIELD XDR</span>
+                <span class="xdr-status-chip">UNIFIED</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+                <img src="aepttas-shield.png" alt="Aepttas Shield XDR Emblem" style="width:42px; height:42px; object-fit:contain;">
+                <div>
+                  <div style="font-size:14px; font-weight:700;">Security Dashboard</div>
+                  <div style="font-size:11px; color:#b6add4;">8 Integrated Modules</div>
+                </div>
+              </div>
+              <div class="xdr-mini-row"><span>Malware Analysis</span><span style="color:#ebb2ff; font-size:11px;">APK Risk</span></div>
+              <div class="xdr-mini-row"><span>Vulnerability Check</span><span style="color:#ebb2ff; font-size:11px;">CVE / CERT-In</span></div>
+              <div class="xdr-mini-row"><span>Caller Intelligence</span><span style="color:#ebb2ff; font-size:11px;">Scam Alerts</span></div>
+              <div class="xdr-mini-row"><span>Parental &amp; Child Mode</span><span style="color:#ebb2ff; font-size:11px;">QR + SOS</span></div>
+            </div>
+            <div class="xdr-mockup-caption">Illustrative Mobile UI Mockup</div>
+          </div>
+
+          <div class="xdr-dash-panel">
+            <div style="font-family:'Space Mono',monospace; font-size:10.5px; color:#ebb2ff; margin-bottom:6px;">PLATFORM OVERVIEW</div>
+            <div style="font-size:15px; font-weight:700; margin-bottom:10px;">Security Control Center</div>
+            <div class="xdr-mini-row"><span>Mobile Client</span><span class="xdr-status-chip">RN 0.86</span></div>
+            <div class="xdr-mini-row"><span>Backend API</span><span class="xdr-status-chip">FastAPI</span></div>
+            <div class="xdr-mini-row"><span>Data Layer</span><span class="xdr-status-chip">PostgreSQL</span></div>
+            <div class="xdr-mini-row"><span>Packaging</span><span class="xdr-status-chip">Docker</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B & 4. COMPLETE SECURITY MODULES + INTERACTIVE FEATURE EXPLORER -->
+    <section id="modules-explorer" class="ent-section">
+      <div class="ent-section-header center">
+        <div class="ent-eyebrow">// COMPLETE SECURITY MODULES</div>
+        <h2 class="ent-title">Eight Integrated Protection Modules</h2>
+        <p class="ent-subtitle">
+          Click any module card to inspect its documented capabilities, repository screen mapping, and an illustrative interface mockup.
+        </p>
+      </div>
+
+      <div class="modules-grid" id="modules-grid"></div>
+    </section>
+
+    <!-- 5. PRODUCT ARCHITECTURE -->
+    <section id="architecture" class="ent-light-band">
+      <div class="ent-section">
+        <div class="ent-section-header center">
+          <div class="ent-eyebrow">// PRODUCT ARCHITECTURE</div>
+          <h2 class="ent-title">End-to-End Technical Architecture</h2>
+          <p class="ent-subtitle">
+            Structured across four decoupled layers—from the cross-platform mobile client to modular FastAPI routers, relational persistence, and container-based deployment configuration.
+          </p>
+        </div>
+
+        <div class="arch-diagram">
+          <!-- Layer 1: Mobile Application -->
+          <div class="arch-layer">
+            <div class="arch-layer-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div>
+              <div class="arch-layer-label">FRONTEND // MOBILE APPLICATION</div>
+              <h3>React Native 0.86 + TypeScript</h3>
+              <p>Cross-platform mobile interface and application navigation covering all eight security modules and user workflows.</p>
+            </div>
+            <span class="arch-layer-badge">Mobile Client</span>
+          </div>
+
+          <div class="arch-connector">
+            <div class="arch-line"></div>
+            <span class="arch-connector-label">REST API Communication</span>
+            <div class="arch-line"></div>
+          </div>
+
+          <!-- Layer 2: Backend Services -->
+          <div class="arch-layer">
+            <div class="arch-layer-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="arch-layer-label">BACKEND SERVICES</div>
+              <h3>Python + FastAPI</h3>
+              <p>Python-based API services, request processing, Pydantic validation, and modular security functionality.</p>
+            </div>
+            <span class="arch-layer-badge">API Layer</span>
+          </div>
+
+          <div class="arch-connector">
+            <div class="arch-line"></div>
+            <span class="arch-connector-label">Modular API Routers</span>
+            <div class="arch-line"></div>
+          </div>
+
+          <!-- Layer 3: Database Layer -->
+          <div class="arch-layer">
+            <div class="arch-layer-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <div>
+              <div class="arch-layer-label">DATABASE LAYER</div>
+              <h3>PostgreSQL + SQLAlchemy</h3>
+              <p>Structured storage and relational database operations managed through SQLAlchemy models.</p>
+            </div>
+            <span class="arch-layer-badge">Persistence</span>
+          </div>
+
+          <div class="arch-connector">
+            <div class="arch-line"></div>
+            <span class="arch-connector-label">Container Packaging</span>
+            <div class="arch-line"></div>
+          </div>
+
+          <!-- Layer 4: Deployment Configuration -->
+          <div class="arch-layer">
+            <div class="arch-layer-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
+            <div>
+              <div class="arch-layer-label">CLOUD // DEPLOYMENT CONFIGURATION</div>
+              <h3>Docker + Cloud Deployment</h3>
+              <p>Container-based backend deployment configuration supporting Google Cloud Run and Render deployment setups.</p>
+            </div>
+            <span class="arch-layer-badge">Configured</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TECHNOLOGY STACK -->
+    <section id="tech-stack" class="ent-section">
+      <div class="ent-section-header center">
+        <div class="ent-eyebrow">// TECHNOLOGY STACK</div>
+        <h2 class="ent-title">Verified Repository Technologies</h2>
+        <p class="ent-subtitle">
+          Every technology below reflects the documented Aepttas Shield XDR repository stack, distinguishing configured integrations from independently verified production deployments.
+        </p>
+      </div>
+
+      <div class="stack-categories">
+        <div class="stack-cat-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e0ed0" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            Mobile Development
+          </h3>
+          <div class="stack-items">
+            <div class="stack-item-row"><div class="stack-item-name">React Native 0.86</div><div class="stack-item-desc">Cross-platform mobile application framework.</div></div>
+            <div class="stack-item-row"><div class="stack-item-name">React 19</div><div class="stack-item-desc">Declarative component UI rendering layer.</div></div>
+            <div class="stack-item-row"><div class="stack-item-name">TypeScript &amp; JavaScript</div><div class="stack-item-desc">Typed screen logic and application modules.</div></div>
+          </div>
+        </div>
+
+        <div class="stack-cat-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e0ed0" stroke-width="2"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/></svg>
+            Backend Development
+          </h3>
+          <div class="stack-items">
+            <div class="stack-item-row"><div class="stack-item-name">Python</div><div class="stack-item-desc">Core backend service runtime language.</div></div>
+            <div class="stack-item-row"><div class="stack-item-name">FastAPI</div><div class="stack-item-desc">Modular REST API routers and endpoint framework.</div></div>
+            <div class="stack-item-row"><div class="stack-item-name">Uvicorn &amp; Pydantic</div><div class="stack-item-desc">ASGI server execution and typed schema validation.</div></div>
+          </div>
+        </div>
+
+        <div class="stack-cat-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e0ed0" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            Database Layer
+          </h3>
+          <div class="stack-items">
+            <div class="stack-item-row"><div class="stack-item-name">PostgreSQL</div><div class="stack-item-desc">Structured relational data persistence.</div></div>
+            <div class="stack-item-row"><div class="stack-item-name">SQLAlchemy</div><div class="stack-item-desc">ORM models and structured database queries.</div></div>
+          </div>
+        </div>
+
+        <div class="stack-cat-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e0ed0" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Mobile Integrations
+          </h3>
+          <div class="stack-items">
+            <div class="stack-item-row"><div class="stack-item-name">React Native Maps &amp; Geolocation</div><div class="stack-item-desc">Configured map display and coordinate visualization.</div></div>
+            <div class="stack-item-row"><div class="stack-item-name">AsyncStorage</div><div class="stack-item-desc">Local client key-value state persistence.</div></div>
+            <div class="stack-item-row"><div class="stack-item-name">React Native File Management</div><div class="stack-item-desc">APK selection, quarantine, and file deletion support.</div></div>
+          </div>
+        </div>
+
+        <div class="stack-cat-card" style="grid-column: span 2;">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8e0ed0" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            Deployment &amp; Infrastructure Configurations
+          </h3>
+          <div class="stack-items" style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+            <div class="stack-item-row"><div class="stack-item-name">Docker</div><div class="stack-item-desc">Containerized backend build &amp; runtime packaging.</div></div>
+            <div class="stack-item-row"><div class="stack-item-name">Google Cloud Run Config</div><div class="stack-item-desc">Configured container deployment target (configuration present in repo).</div></div>
+            <div class="stack-item-row"><div class="stack-item-name">Render Deployment Config</div><div class="stack-item-desc">Alternative cloud hosting deployment configuration.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECURITY CAPABILITIES SECTION -->
+    <section id="security-capabilities" class="ent-dark-band">
+      <div class="ent-section">
+        <div class="ent-section-header center">
+          <div class="ent-eyebrow">// SECURITY CAPABILITIES</div>
+          <h2 class="ent-title">Six Core Security Domains</h2>
+          <p class="ent-subtitle">
+            Structured protection workflows designed to help individuals and families assess mobile risks, recognize scam patterns, and manage device safety.
+          </p>
+        </div>
+
+        <div class="sec-cap-grid">
+          <div class="sec-cap-card">
+            <div class="sec-cap-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Mobile Application Security</h3>
+            <p>Unified access control, centralized dashboard navigation, and session-gated security tools across the mobile suite.</p>
+          </div>
+          <div class="sec-cap-card">
+            <div class="sec-cap-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            </div>
+            <h3>Malware Risk Assessment</h3>
+            <p>Android APK selection, heuristic risk classification, scan history tracking, and quarantine file management.</p>
+          </div>
+          <div class="sec-cap-card">
+            <div class="sec-cap-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3>Vulnerability Intelligence</h3>
+            <p>CVE vulnerability search, CERT-In security advisory lookup, sensitive permission audits, and outdated app awareness.</p>
+          </div>
+          <div class="sec-cap-card">
+            <div class="sec-cap-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3"/></svg>
+            </div>
+            <h3>Caller and Scam Intelligence</h3>
+            <p>Spam identification, blocked-number management, and alerts covering Banking OTP, Digital Arrest, Courier Fraud, and AI voice scams.</p>
+          </div>
+          <div class="sec-cap-card">
+            <div class="sec-cap-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3>Location-Related Security Insights</h3>
+            <p>Approximate IP geolocation, latitude/longitude context, and map-based network location visualization.</p>
+          </div>
+          <div class="sec-cap-card">
+            <div class="sec-cap-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <h3>Parental and Child Safety</h3>
+            <p>Dynamic QR-code pairing, parent-side control interface, restricted Child Mode, and quick-access SOS functionality.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PRODUCT USER INTERFACE SHOWCASE -->
+    <section id="ui-showcase" class="ent-section">
+      <div class="ent-section-header center">
+        <div class="ent-eyebrow">// PRODUCT UI SHOWCASE</div>
+        <h2 class="ent-title">Interactive Screen Mockups</h2>
+        <p class="ent-subtitle">
+          Select any screen below to preview an illustrative mobile interface mockup representing the documented functionality of each Shield XDR module.
+        </p>
+      </div>
+
+      <div class="ui-tabs" id="ui-tabs"></div>
+
+      <div class="ui-showcase-stage" id="ui-showcase-stage">
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="xdr-phone-frame">
+            <div class="xdr-phone-notch"></div>
+            <div class="xdr-phone-screen" id="ui-stage-screen"></div>
+          </div>
+          <div class="xdr-mockup-caption" style="margin-top:14px;">Illustrative UI Mockup — Represents Documented Screen Functionality</div>
+        </div>
+        <div id="ui-stage-details"></div>
+      </div>
+    </section>
+
+    <!-- 9. CALL TO ACTION AND CONTACT -->
+    <section id="contact-section" class="ent-light-band">
+      <div class="ent-section">
+        <div class="contact-grid">
+          <div>
+            <div class="ent-eyebrow">// CONNECT WITH AEPTTAS</div>
+            <h2 class="ent-title">Build a Safer Digital Future with AEPTTAS Technologies</h2>
+            <p class="ent-subtitle" style="margin-bottom:28px;">
+              Discover innovative technology solutions and explore our approach to digital security.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:14px;">
+              <a href="index.html#solutions-section" class="ent-btn-primary">Explore Our Solutions</a>
+              <a href="#aepttas-contact-form" class="ent-btn-light-outline">Contact Our Team</a>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h3 style="font-size:20px; font-weight:700; margin-bottom:6px;">Send an Inquiry</h3>
+            <p style="font-size:14px; color:var(--on-surface-variant); margin-bottom:20px;">
+              Share your interest in Aepttas Shield XDR or AEPTTAS Technologies engineering services.
+            </p>
+            <form id="aepttas-contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">Full Name</label>
+                  <input class="form-control" id="contact-name" name="name" type="text" placeholder="Your name" required />
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Email Address</label>
+                  <input class="form-control" id="contact-email" name="email" type="email" placeholder="you@company.com" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contact-topic">Topic</label>
+                <select class="form-control" id="contact-topic" name="topic">
+                  <option value="Aepttas Shield XDR">Aepttas Shield XDR</option>
+                  <option value="Cybersecurity Solutions">Cybersecurity Solutions</option>
+                  <option value="Full-Stack & Mobile Development">Full-Stack &amp; Mobile Development</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea class="form-control" id="contact-message" name="message" rows="4" placeholder="Tell us about your security or software requirements..." required></textarea>
+              </div>
+              <button type="submit" class="ent-btn-primary" style="width:100%;">Submit Inquiry</button>
+              <div id="contact-form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Module Detail Modal -->
+  <div class="ent-modal-overlay" id="module-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="mod-modal-title">
+    <div class="ent-modal">
+      <div class="ent-modal-header">
+        <div>
+          <div class="ent-eyebrow" id="mod-modal-eyebrow" style="margin-bottom:6px;">MODULE 01</div>
+          <h2 id="mod-modal-title" style="font-size:26px; font-weight:700; color:var(--on-surface);">Module Title</h2>
+          <div class="module-screen-tag" id="mod-modal-screen" style="margin-top:8px;">Screen.tsx</div>
+        </div>
+        <button class="ent-modal-close" id="mod-modal-close" aria-label="Close module details">&times;</button>
+      </div>
+
+      <div class="ent-modal-body">
+        <div>
+          <p id="mod-modal-desc" style="font-size:15.5px; line-height:1.65; color:var(--on-surface-variant);"></p>
+          <h3 style="font-size:14px; font-family:'Space Mono',monospace; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary); margin-top:20px;">Key Capabilities</h3>
+          <ul class="ent-modal-features" id="mod-modal-features"></ul>
+          <div class="ent-modal-note" id="mod-modal-note"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="xdr-phone-frame" style="width:100%; max-width:265px;">
+            <div class="xdr-phone-notch"></div>
+            <div class="xdr-phone-screen" id="mod-modal-mockup"></div>
+          </div>
+          <div class="xdr-mockup-caption" style="color:var(--on-surface-variant); margin-top:10px;">Illustrative UI Mockup</div>
+        </div>
+      </div>
+
+      <div class="ent-modal-footer">
+        <button class="ent-btn-light-outline" id="mod-modal-back">&larr; Back to Product Overview</button>
+        <div style="display:flex; gap:10px;">
+          <button class="ent-btn-light-outline" id="mod-modal-prev">Previous</button>
+          <button class="ent-btn-primary" id="mod-modal-next">Next Module &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <img src="aepttas-logo.png" alt="AEPTTAS Technologies Logo" class="footer-brand-img">
+    <p>© 2026 <span>AEPTTAS TECHNOLOGIES</span> — Cybersecurity &amp; Intelligent Software Engineering</p>
+    <p style="margin-top:8px;">
+      <a href="index.html" style="color:var(--primary); text-decoration:none; margin:0 8px;">Home</a> ·
+      <a href="shield-xdr.html" style="color:var(--primary); text-decoration:none; margin:0 8px;">Shield XDR</a> ·
+      <a href="#modules-explorer" style="color:var(--primary); text-decoration:none; margin:0 8px;">Modules</a> ·
+      <a href="#contact-section" style="color:var(--primary); text-decoration:none; margin:0 8px;">Contact</a>
+    </p>
+  </footer>
+
+  <!-- Aegis Gemini AI Chatbot -->
+  <button id="chatbot-trigger" class="chatbot-trigger" aria-label="Open Aegis AI assistant">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div id="chatbot-window" class="chatbot-window">
+    <div class="chatbot-header">
+      <div class="chatbot-header-left">
+        <div class="chatbot-avatar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 6v6c0 5.25 3.4 10.18 8 11.5C16.6 22.18 20 17.25 20 12V6L12 2z" fill="rgba(188,19,254,0.3)" stroke="#bc13fe" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="chatbot-title">Aegis AI Assistant</div>
+          <div class="chatbot-status"><span class="chatbot-status-dot"></span>Online — Shield XDR Guide</div>
+        </div>
+      </div>
+      <button id="chatbot-close" class="chatbot-close-btn" aria-label="Close Aegis assistant">&times;</button>
+    </div>
+    <div class="chatbot-body" id="chatbot-body">
+      <div class="chat-msg bot">Hello! Ask me about any of Aepttas Shield XDR's 8 security modules, architecture, or AEPTTAS Technologies solutions.</div>
+    </div>
+    <div class="chatbot-footer">
+      <div class="chatbot-input-wrap">
+        <input type="text" id="chatbot-input" class="chatbot-input" placeholder="Ask about Shield XDR..." autocomplete="off">
+        <button id="chatbot-send" class="chatbot-send-btn" aria-label="Send message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/shield-xdr-data.js"></script>
+  <script src="js/enterprise-ui.js"></script>
+  <script>
+    (function initShieldXdrPage() {
+      const modules = window.SHIELD_XDR_MODULES || [];
+
+      // Product UI Showcase Tabs
+      const tabsEl = document.getElementById('ui-tabs');
+      const stageScreen = document.getElementById('ui-stage-screen');
+      const stageDetails = document.getElementById('ui-stage-details');
+
+      function renderShowcase(idx) {
+        const m = modules[idx];
+        if (!m || !stageScreen || !stageDetails) return;
+
+        tabsEl.querySelectorAll('.ui-tab-btn').forEach((btn, i) => {
+          btn.classList.toggle('active', i === idx);
+        });
+
+        stageScreen.innerHTML = m.mockupHtml;
+        stageDetails.innerHTML = `
+          <div class="ent-eyebrow" style="color:#ebb2ff;">${m.num} // ${m.screen}</div>
+          <h3 style="font-size:28px; font-weight:700; margin-bottom:12px;">${m.title}</h3>
+          <p style="font-size:15.5px; line-height:1.65; color:#d2cae8; margin-bottom:20px;">${m.fullDesc}</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:22px;">
+            ${m.features.map(f => `
+              <li style="display:flex; align-items:center; gap:10px; font-size:14px; color:#f2eeff;">
+                <span class="xdr-cap-dot"></span><span>${f}</span>
+              </li>
+            `).join('')}
+          </ul>
+          <div style="padding:12px 14px; border-radius:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(235,178,255,0.22); font-size:13px; color:#d2cae8; line-height:1.5;">
+            ${m.note}
+          </div>
+        `;
+      }
+
+      if (tabsEl && modules.length) {
+        tabsEl.innerHTML = modules.map((m, i) => `
+          <button class="ui-tab-btn ${i === 0 ? 'active' : ''}" data-ui-idx="${i}">${m.title}</button>
+        `).join('');
+        tabsEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-ui-idx]');
+          if (btn) renderShowcase(Number(btn.getAttribute('data-ui-idx')));
+        });
+        renderShowcase(0);
+      }
+
+      // Aegis Chatbot (preserves /api/gemini serverless integration)
+      const trigger = document.getElementById('chatbot-trigger');
+      const win = document.getElementById('chatbot-window');
+      const closeBtn = document.getElementById('chatbot-close');
+      const input = document.getElementById('chatbot-input');
+      const sendBtn = document.getElementById('chatbot-send');
+      const body = document.getElementById('chatbot-body');
+
+      trigger?.addEventListener('click', () => {
+        win.classList.toggle('open');
+        if (win.classList.contains('open')) input.focus();
+      });
+      closeBtn?.addEventListener('click', () => win.classList.remove('open'));
+
+      function addMsg(text, sender) {
+        const div = document.createElement('div');
+        div.className = `chat-msg ${sender}`;
+        div.textContent = text;
+        body.appendChild(div);
+        body.scrollTop = body.scrollHeight;
+        return div;
+      }
+
+      async function sendChat() {
+        const val = input.value.trim();
+        if (!val) return;
+        addMsg(val, 'user');
+        input.value = '';
+        const typing = addMsg('Thinking...', 'bot');
+        try {
+          const res = await fetch('/api/gemini', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: val }] }],
+              systemInstruction: {
+                parts: [{
+                  text: 'You are Aegis, an AI assistant for AEPTTAS Technologies and its flagship mobile security suite Aepttas Shield XDR. Keep responses accurate, concise (max 3 sentences), and aligned with the 8 documented modules (Authentication, Security Dashboard, Geo Tracking via IP geolocation, Malware Analysis via APK heuristic risk assessment, Parental Control, Caller Intelligence, Vulnerability Detection, and Child Safety Mode).'
+                }]
+              }
+            })
+          });
+          if (!res.ok) throw new Error('API request failed');
+          const data = await res.json();
+          typing.remove();
+          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'I could not retrieve a response at the moment.';
+          addMsg(reply.trim(), 'bot');
+        } catch {
+          typing.remove();
+          addMsg('Aegis cloud intelligence is currently unavailable. Please explore the 8 Shield XDR modules above or use the contact form.', 'bot');
+        }
+      }
+
+      sendBtn?.addEventListener('click', sendChat);
+      input?.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
+    })();
+  </script>
+</body>
+</html>
