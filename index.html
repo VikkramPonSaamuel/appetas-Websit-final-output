@@ -3276,20 +3276,24 @@
       }
     }
 
-    for (let i = 0; i < 160; i++) particles.push(new Particle());
+    const isCompactViewport = window.innerWidth < 900;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const particleCount = prefersReducedMotion ? 0 : (isCompactViewport ? 38 : 75);
+    for (let i = 0; i < particleCount; i++) particles.push(new Particle());
 
     function drawConnections() {
+      const maxDistSq = 10000; // 100^2 avoids Math.sqrt on every pair
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 100) {
+          const distSq = dx * dx + dy * dy;
+          if (distSq < maxDistSq) {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
             ctx.strokeStyle = '#bc13fe';
-            ctx.globalAlpha = (1 - dist / 100) * 0.15;
+            ctx.globalAlpha = (1 - Math.sqrt(distSq) / 100) * 0.15;
             ctx.lineWidth = 0.5;
             ctx.stroke();
             ctx.globalAlpha = 1;
@@ -3299,12 +3303,14 @@
     }
 
     function animateCanvas() {
-      ctx.clearRect(0, 0, W, H);
-      particles.forEach(p => { p.update(); p.draw(); });
-      drawConnections();
-      requestAnimationFrame(animateCanvas);
+      if (!document.hidden && particleCount > 0) {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => { p.update(); p.draw(); });
+        drawConnections();
+      }
+      if (particleCount > 0) requestAnimationFrame(animateCanvas);
     }
-    animateCanvas();
+    if (particleCount > 0) animateCanvas();
 
     /* ─── SCROLL REVEAL ─── */
     const reveals = document.querySelectorAll('.reveal');
@@ -4234,7 +4240,7 @@
 
     (function initLightPillar() {
       const container = document.getElementById('light-pillar-bg');
-      if (!container) return;
+      if (!container || getComputedStyle(container).display === 'none') return;
 
       let glSupported = true;
       try {
